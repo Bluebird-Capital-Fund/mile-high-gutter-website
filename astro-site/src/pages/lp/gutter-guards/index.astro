@@ -171,8 +171,11 @@ const logoWhiteUrl = mediaUrl(logoWhite)
 const useDenverHorizontalLogos =
   logoBlack.includes('Mile High (Denver Colorado)/Horizontal') &&
   logoBlack.includes('Black Font Transparent')
+const logoBlackHeaderUrl = useDenverHorizontalLogos
+  ? `${logoHorizontalRespBase}/logo-black-960.webp`
+  : logoBlackUrl
 const logoBlackSrcSet = useDenverHorizontalLogos
-  ? `${logoHorizontalRespBase}/logo-black-198.webp 198w, ${logoHorizontalRespBase}/logo-black-396.webp 396w, ${logoHorizontalRespBase}/logo-black-960.webp 960w, ${logoBlackUrl} 1000w`
+  ? `${logoHorizontalRespBase}/logo-black-960.webp 960w, ${logoBlackUrl} 1000w`
   : ''
 const logoWhiteSrcSet = useDenverHorizontalLogos
   ? `${logoHorizontalRespBase}/logo-white-360.webp 360w, ${logoHorizontalRespBase}/logo-white-960.webp 960w, ${logoWhiteUrl} 1000w`
@@ -325,7 +328,7 @@ const universalFormIntro =
         <a href="/" class="logo" aria-label={logoAriaLabel}>
           {useDenverHorizontalLogos ? (
             <img
-              src={logoBlackUrl}
+              src={logoBlackHeaderUrl}
               srcset={logoBlackSrcSet}
               sizes={logoHeaderSizes}
               alt={companyName}

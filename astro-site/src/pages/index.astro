@@ -303,7 +303,8 @@ const logoAriaLabel = applyTemplate(asStr(header?.logoAriaLabelTemplate), {
   companyName,
 })
 
-/** Responsive WebPs under Horizontal/responsive/; 1000w PNG fallback. Wrong `sizes` (was 198px) forced a tiny bitmap on retina. */
+/** Responsive WebPs under Horizontal/responsive/; 1000w PNG fallback.
+ * Header black logo starts at 960w so "Open image in new tab" is readable; CSS still caps display size. */
 const logoHorizontalRespBase =
   '/Media%20(MHG)/Logo%20Suite%20(MHG)/Mile%20High%20(Denver%20Colorado)/Horizontal/responsive'
 const logoBlackUrl = mediaUrl(logoBlack)
@@ -311,8 +312,11 @@ const logoWhiteUrl = mediaUrl(logoWhite)
 const useDenverHorizontalLogos =
   logoBlack.includes('Mile High (Denver Colorado)/Horizontal') &&
   logoBlack.includes('Black Font Transparent')
+const logoBlackHeaderUrl = useDenverHorizontalLogos
+  ? `${logoHorizontalRespBase}/logo-black-960.webp`
+  : logoBlackUrl
 const logoBlackSrcSet = useDenverHorizontalLogos
-  ? `${logoHorizontalRespBase}/logo-black-198.webp 198w, ${logoHorizontalRespBase}/logo-black-396.webp 396w, ${logoHorizontalRespBase}/logo-black-960.webp 960w, ${logoBlackUrl} 1000w`
+  ? `${logoHorizontalRespBase}/logo-black-960.webp 960w, ${logoBlackUrl} 1000w`
   : ''
 const logoWhiteSrcSet = useDenverHorizontalLogos
   ? `${logoHorizontalRespBase}/logo-white-360.webp 360w, ${logoHorizontalRespBase}/logo-white-960.webp 960w, ${logoWhiteUrl} 1000w`
@@ -458,7 +462,7 @@ function responsiveSrc(src, width = 800) {
         <a href="/" class="logo" aria-label={logoAriaLabel}>
           {useDenverHorizontalLogos ? (
             <img
-              src={logoBlackUrl}
+              src={logoBlackHeaderUrl}
               srcset={logoBlackSrcSet}
               sizes={logoHeaderSizes}
               alt={companyName}
