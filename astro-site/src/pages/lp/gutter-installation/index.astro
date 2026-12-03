@@ -59,7 +59,7 @@ const pageDescription = asStr(meta?.description)
 const hp = homePage
 const header = mergeHeaderFromSettings(settings, hp.header)
 const offerBar = header?.offerBar
-const navItems = header?.navItems
+const navItems = [] // paid LPs: no top nav links
 const hero = hp.hero
 const brandsMarquee = hp.brandsMarquee
 const projects = {
@@ -399,7 +399,7 @@ const universalFormIntro =
   </header>
   <div id="header-nav-spacer" class="header-nav-spacer" aria-hidden="true"></div>
 
-  <Breadcrumbs />
+  {/* Paid LPs: no breadcrumbs */}
 
   <main>
     <section class="hero hero-split lp-hero">
