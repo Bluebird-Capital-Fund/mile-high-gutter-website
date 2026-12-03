@@ -19,6 +19,14 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
     },
     {
+      "source": "/lp/free-gutter-inspection",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/lp/free-gutter-inspection/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/lp/:path*",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
@@ -336,9 +344,27 @@
       "statusCode": 301
     },
     {
-      "source": "/:path((?!api/)(?!.*\\.).*[^/])",
+      "source": "/:path((?!api/)(?!lp/free-gutter-inspection(?:/|$))(?!.*\\.).*[^/])",
       "destination": "/:path/",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/lp/free-gutter-inspection",
+      "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/free-gutter-inspection/"
+    },
+    {
+      "source": "/lp/free-gutter-inspection/",
+      "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/free-gutter-inspection/"
+    },
+    {
+      "source": "/lp/free-gutter-inspection/:path*",
+      "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/free-gutter-inspection/:path*"
+    },
+    {
+      "source": "/lp/free-gutter-inspection/:path*/",
+      "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/free-gutter-inspection/:path*/"
     }
   ],
   "functions": {

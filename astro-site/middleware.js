@@ -1,0 +1,23 @@
+// trailingSlash: true is compiled ahead of vercel.json rewrites and 308s
+// extensionless URLs such as /lp/free-gutter-inspection and
+// /lp/free-gutter-inspection/api/zip. This middleware rewrites that prefix
+// to the hosted landing page before that redirect can run.
+const ORIGIN = 'https://bluebird-mile-high-gutter.vercel.app';
+
+export const config = {
+  matcher: ['/lp/free-gutter-inspection', '/lp/free-gutter-inspection/:path(.*)'],
+};
+
+export default function middleware(request) {
+  const incoming = new URL(request.url);
+  const destination = new URL(incoming.pathname + incoming.search, ORIGIN);
+  if (incoming.pathname === '/lp/free-gutter-inspection') {
+    destination.pathname = '/lp/free-gutter-inspection/';
+  }
+  return new Response(null, {
+    headers: {
+      'x-middleware-rewrite': destination.toString(),
+      'x-robots-tag': 'noindex, nofollow',
+    },
+  });
+}
