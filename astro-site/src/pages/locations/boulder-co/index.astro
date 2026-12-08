@@ -1,0 +1,108 @@
+---
+import StandardPageChrome from '../../../components/StandardPageChrome.astro'
+import { getSiteSettings } from '../../../lib/site-settings.js'
+import { asStr, mediaUrl } from '../../../lib/sanity-strings.js'
+import { heroBackgroundFor } from '../../../lib/hero-backgrounds.js'
+
+const settings = await getSiteSettings()
+const phoneDisplay = asStr(settings?.business?.phoneDisplay) || '(720) 580-9350'
+const phoneTel = asStr(settings?.business?.phoneTel) || '7205809350'
+const telHref = `tel:${phoneTel}`
+const heroBgSrc = heroBackgroundFor('locations-boulder-co')
+const heroBgStyle = heroBgSrc
+  ? `background-image: linear-gradient(135deg, rgba(56, 69, 85, 0.88) 0%, rgba(56, 69, 85, 0.84) 50%, rgba(56, 69, 85, 0.88) 100%), url("${mediaUrl(heroBgSrc)}"); background-size: cover; background-position: center; background-repeat: no-repeat;`
+  : undefined
+const mapEmbedUrl =
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d97767.37383206745!2d-105.3223034466831!3d40.025634368892575!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x876b8d4e278dafd3%3A0xc8393b7ca01b8058!2sBoulder%2C%20CO%2C%20USA!5e0!3m2!1sen!2sus!4v1786649655900!5m2!1sen!2sus'
+---
+
+<StandardPageChrome
+  title="Boulder, CO Gutter Services | Mile High Gutter"
+  description="Mile High Gutter serves Boulder, Colorado with gutter installation, repair, cleaning, guards, and drainage work built for Front Range weather."
+  navDdPrefix="locations-boulder"
+>
+  <main>
+    <section class="hero hero-split blog-post-hero">
+      <div class="hero-bg" style={heroBgStyle}></div>
+      <div class="container hero-split-inner">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">Boulder, Colorado</div>
+          <h1>Gutter Services in Boulder, CO</h1>
+          <p class="hero-lead">
+            Boulder homes deal with foothill weather, mature trees, and fast-moving storms. Mile High Gutter helps homeowners and businesses across Boulder keep water moving away from the roof, walls, and foundation.
+          </p>
+          <div class="hero-actions">
+            <a href={telHref} class="btn btn-primary btn-lg cta1-primary-call">Call {phoneDisplay}</a>
+            <a href="#contact" class="btn btn-outline btn-lg">Book a Consultation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="city-service-body" style="margin: 0 auto;">
+          <h2 class="section-title">A local crew for Boulder properties</h2>
+          <p>
+            From older homes near downtown to neighborhoods in North Boulder, Gunbarrel, Table Mesa, and South Boulder, drainage needs change from one property to the next. We look at the roofline, the pitch, and where water actually lands before we recommend a cleaning, a repair, or a new system.
+          </p>
+          <p>
+            Our crews regularly work along US 36, Broadway, Baseline Road, Arapahoe Avenue, and Foothills Parkway, so we can reach homes throughout Boulder and nearby communities such as Lafayette and Broomfield.
+          </p>
+
+          <h2 class="section-title">Services we provide in Boulder</h2>
+          <p>Residential and commercial gutter work in Boulder includes:</p>
+          <ul>
+            <li><a href="/products-services/gutter-installation-denver-co/">Gutter installation</a> and <a href="/products-services/seamless-gutter-denver-co/">seamless gutters</a> sized for the roof</li>
+            <li><a href="/products-services/gutter-repair-denver-co/">Gutter repair</a> and <a href="/products-services/gutter-replacement-denver-co/">replacement</a> when sections are worn out or storm damaged</li>
+            <li><a href="/products-services/gutter-cleaning-denver-co/">Gutter cleaning</a> to clear leaves, pine needles, and seed pods before the next storm</li>
+            <li><a href="/products-services/denver-gutter-guards-co/">Gutter guards</a> for homes under mature trees</li>
+            <li><a href="/products-services/gutter-downspouts-denver-co/">Downspouts</a> and <a href="/products-services/french-drain-denver-co/">French drains</a> that move water away from the foundation</li>
+            <li><a href="/products-services/denver-fascia-soffit-repair-co/">Fascia and soffit repair</a> where moisture has already done damage</li>
+          </ul>
+          <p>
+            We also handle roof repair and roof replacement when the roof is part of the water problem. If you want the longer Boulder service write-up, see our <a href="/gutters-boulder-co/">gutters in Boulder</a> page.
+          </p>
+
+          <h2 class="section-title">What Boulder weather does to gutters</h2>
+          <p>
+            Spring rain, summer thunderstorms, winter snow, and leaf drop from cottonwoods and pines all land in the same system. Afternoon storms can fill a neglected gutter in minutes. Snow that melts during the day and refreezes at night adds weight along the roof edge. Wind off the foothills can loosen hangers that were already tired.
+          </p>
+          <p>Problems we see often in Boulder include:</p>
+          <ul>
+            <li>Gutters overflowing because debris has built up through the season</li>
+            <li>Loose or sagging sections after high wind</li>
+            <li>Ice along the roof edge and inside the gutter</li>
+            <li>Downspouts that dump water too close to the house</li>
+            <li>Leaks at joints on older systems</li>
+          </ul>
+          <p>
+            Getting the size, slope, and discharge right now is usually less expensive than repairing fascia, siding, or a wet basement later.
+          </p>
+
+          <h2 class="section-title">Schedule a visit in Boulder</h2>
+          <p>
+            Tell us what you are seeing and we will set a time to look at the property. You get a clear recommendation, straightforward pricing, and a plan that fits the house. Financing is available on qualifying projects, and lifetime warranty options are available on eligible work.
+          </p>
+          <div class="why-choose-actions" style="margin: 0 0 2rem;">
+            <a href={telHref} class="btn btn-primary btn-lg">Call {phoneDisplay}</a>
+            <a href="#contact" class="btn btn-outline btn-lg">Book a Consultation</a>
+          </div>
+
+          <div class="map-wrap">
+            <iframe
+              src={mapEmbedUrl}
+              width="600"
+              height="400"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Boulder, Colorado service area map"
+            ></iframe>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</StandardPageChrome>

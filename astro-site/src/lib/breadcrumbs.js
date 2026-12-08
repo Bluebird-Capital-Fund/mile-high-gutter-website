@@ -18,6 +18,7 @@ const KNOWN_ROOT_SEGMENTS = new Set([
   'faqs',
   'financing',
   'gallery',
+  'locations',
   'lp',
   'privacy-policy',
   'products-services',
@@ -99,6 +100,17 @@ export function buildBreadcrumbItems(pathname) {
       {
         label: serviceLabelFromSlug(segments[1]),
         href: withTrailingSlash(`/products-services/${segments[1]}`),
+      },
+    ]
+  }
+
+  if (segments[0] === 'locations' && segments[1]) {
+    return [
+      home,
+      { label: 'Service Area', href: '/service-area/' },
+      {
+        label: locationLabelFromSlug(segments[1]),
+        href: withTrailingSlash(path),
       },
     ]
   }
