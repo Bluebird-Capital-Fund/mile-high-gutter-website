@@ -521,7 +521,7 @@
     el.value = out;
   }
 
-  var PHONE_LENGTH_MESSAGE = 'Please enter a 10-digit phone number (e.g. 303-762-9841).';
+  var PHONE_LENGTH_MESSAGE = 'Please enter a 10-digit phone number (e.g. 720-555-0100).';
 
   /** Empty is left to the native `required` message. */
   function validatePhoneInput(el) {
