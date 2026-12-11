@@ -2847,13 +2847,15 @@ form[data-lead-form] button[type="submit"].is-busy {
   line-height: 1.1;
 }
 
-.hero-form h2 {
+.hero-form h2,
+.hero-form .hero-form-title {
   margin: 0;
   color: var(--color-dark);
   text-align: center;
   font-family: var(--font-body);
   font-size: clamp(1.05rem, 1.8vw, 1.28rem);
   line-height: 1.12;
+  font-weight: 600;
 }
 
 .hero-form-sub {

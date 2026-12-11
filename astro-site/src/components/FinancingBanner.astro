@@ -32,7 +32,7 @@ const ctaLabel = BANNER_COPY.ctaText
       {
         BANNER_OFFERS.map((offer, index) => (
           <article class={`financing-banner-offer${index === 0 ? ' financing-banner-offer-first' : ''}`}>
-            <h3 class="financing-banner-offer-headline">{offer.headline}</h3>
+            <p class="financing-banner-offer-headline">{offer.headline}</p>
             <p class="financing-banner-offer-subhead">{offer.subhead}</p>
             {offer.supporting ? <p class="financing-banner-offer-supporting">{offer.supporting}</p> : null}
             {offer.nearby ? <p class="financing-banner-offer-nearby">{offer.nearby}</p> : null}
