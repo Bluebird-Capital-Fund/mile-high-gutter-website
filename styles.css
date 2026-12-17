@@ -2795,20 +2795,20 @@ form[data-lead-form] button[type="submit"].is-busy {
     font-size: 0.65rem;
     letter-spacing: 0.06em;
     line-height: 1.3;
-    margin: 0 0 0.3rem;
+    margin: 0 0 0.7rem;
   }
 
   .home-hero .hero-lead-list {
-    font-size: 0.98rem;
-    line-height: 1.32;
-    gap: 0.1rem;
-    margin-bottom: 0.75rem;
+    font-size: 0.88rem;
+    line-height: 1.35;
+    gap: 0.14rem;
+    margin-bottom: 0.85rem;
   }
 
   .home-hero h1 {
     font-size: 1.42rem;
-    line-height: 1.15;
-    margin: 0 0 0.45rem;
+    line-height: 1.22;
+    margin: 0 0 0.85rem;
   }
 
   .home-hero .hero-actions .btn-lg {
