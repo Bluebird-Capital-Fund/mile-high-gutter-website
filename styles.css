@@ -2776,10 +2776,23 @@ form[data-lead-form] button[type="submit"].is-busy {
 @media (max-width: 768px) {
   .home-hero.hero-split {
     padding-top: var(--space-lg);
+    overflow: visible;
+  }
+
+  .home-hero .hero-split-inner,
+  .home-hero .hero-copy,
+  .home-hero .hero-form {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .home-hero .hero-split-inner {
     padding-bottom: var(--space-lg);
+  }
+
+  .home-hero .hero-eyebrow {
+    white-space: normal;
+    line-height: 1.35;
   }
 
   .home-hero .hero-lead-list {
