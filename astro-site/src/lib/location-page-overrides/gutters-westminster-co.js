@@ -8,7 +8,7 @@ export const guttersWestminsterCo = {
   eyebrow: 'Gutters in Westminster, CO',
   headline: 'Gutters in Westminster, CO',
   lead:
-    "Westminster sits between Denver and Boulder, where homeowners experience everything from spring downpours and summer hailstorms to winter snow and strong winds. Those changing conditions can put a lot of stress on your gutter system, especially if it isn't draining properly. At Mile High Gutter, we provide dependable gutters in Westminster, CO with honest recommendations and quality workmanship that help protect your home throughout the year. As a trusted Westminster gutter company, we'll help you find the right solution for your property.",
+    "Westminster homes see spring downpours, summer hail, winter snow, and strong winds. At Mile High Gutter, we provide dependable gutters in Westminster, CO with honest recommendations and quality workmanship that help protect your home throughout the year.",
   hideServicesGrid: true,
   showServiceAreaCities: false,
   mapEmbedUrl:

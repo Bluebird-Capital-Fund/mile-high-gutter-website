@@ -8,7 +8,7 @@ export const guttersArvadaCo = {
   eyebrow: 'Gutters in Arvada',
   headline: 'Gutters in Arvada',
   lead:
-    "Arvada's mix of established neighborhoods, mature trees, and Colorado's unpredictable weather can put your gutter system to the test throughout the year. At Mile High Gutter, we provide dependable gutters in Arvada with honest recommendations and quality workmanship that help protect your home through every season. As a trusted Arvada gutter company, we'll help you choose the solution that makes the most sense for your property.",
+    "Mature trees and Colorado's changing weather put Arvada gutters to the test. At Mile High Gutter, we provide dependable gutters in Arvada with honest recommendations and quality workmanship that help protect your home through every season.",
   hideServicesGrid: true,
   showServiceAreaCities: false,
   mapEmbedUrl:

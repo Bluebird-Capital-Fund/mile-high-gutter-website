@@ -8,7 +8,7 @@ export const guttersBroomfieldCo = {
   eyebrow: 'Gutters in Broomfield, CO',
   headline: 'Gutters in Broomfield, CO',
   lead:
-    "Broomfield homeowners experience all four seasons, and each one can affect your gutter system differently. Spring rain, summer hail, strong winds, falling leaves, and winter snow all make proper drainage an important part of protecting your home. At Mile High Gutter, we provide dependable gutters in Broomfield, CO with honest recommendations and quality workmanship designed to keep water moving where it belongs. As a trusted Broomfield gutter company, we'll help you choose the right solution for your home.",
+    "Spring rain, summer hail, falling leaves, and winter snow all affect Broomfield gutters. At Mile High Gutter, we provide dependable gutters in Broomfield, CO with honest recommendations and quality workmanship that keep water moving where it belongs.",
   hideServicesGrid: true,
   showServiceAreaCities: false,
   mapEmbedUrl:

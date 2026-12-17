@@ -8,7 +8,7 @@ export const guttersBoulderCo = {
   eyebrow: 'Gutters in Boulder, CO',
   headline: 'Gutters in Boulder, CO',
   lead:
-    "Living in Boulder means your gutters have to handle a little bit of everything. Spring rain, summer thunderstorms, winter snow, and falling leaves from the city's mature trees can all take a toll on your gutter system. At Mile High Gutter, we provide dependable gutters in Boulder, CO with honest recommendations and quality workmanship that help protect your home for the long run. As a trusted Boulder gutter company, we're here to help you find the right solution for your property.",
+    "Spring rain, summer thunderstorms, winter snow, and falling leaves all take a toll on Boulder gutters. At Mile High Gutter, we provide dependable gutters in Boulder, CO with honest recommendations and quality workmanship that help protect your home for the long run.",
   hideServicesGrid: true,
   showServiceAreaCities: false,
   mapEmbedUrl:

@@ -8,7 +8,7 @@ export const guttersColoradoSpringsCo = {
   eyebrow: 'Gutters in Colorado Springs',
   headline: 'Gutters in Colorado Springs',
   lead:
-    "Colorado Springs weather can be tough on gutter systems. Sudden summer thunderstorms, hail, winter snow, and freeze thaw cycles all put extra stress on gutters. At Mile High Gutter, we provide dependable gutters in Colorado Springs backed by decades of experience and honest recommendations that help homeowners protect their property for the long term. As a trusted Colorado Springs gutter company, we focus on quality workmanship and solutions that fit your home.",
+    "Sudden thunderstorms, hail, winter snow, and freeze-thaw cycles are tough on Colorado Springs gutters. At Mile High Gutter, we provide dependable gutters in Colorado Springs with honest recommendations and decades of experience.",
   hideServicesGrid: true,
   showServiceAreaCities: false,
   mapEmbedUrl:

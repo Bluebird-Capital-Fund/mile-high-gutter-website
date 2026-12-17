@@ -8,7 +8,7 @@ export const guttersBrightonCo = {
   eyebrow: 'Gutters in Brighton, CO',
   headline: 'Gutters in Brighton, CO',
   lead:
-    "Brighton's open landscapes, growing neighborhoods, and changing Colorado weather create unique challenges for gutter systems. Strong prairie winds, spring rain, summer hail, and winter snow can all affect how well your gutters perform. At Mile High Gutter, we provide dependable gutters in Brighton, CO with honest recommendations and quality workmanship that help protect your home through every season. As a trusted Brighton gutter company, we'll help you find the right solution for your property.",
+    "Prairie winds, spring rain, summer hail, and winter snow all affect Brighton gutters. At Mile High Gutter, we provide dependable gutters in Brighton, CO with honest recommendations and quality workmanship that help protect your home through every season.",
   hideServicesGrid: true,
   showServiceAreaCities: false,
   mapEmbedUrl:

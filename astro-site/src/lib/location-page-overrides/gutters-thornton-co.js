@@ -8,7 +8,7 @@ export const guttersThorntonCo = {
   eyebrow: 'Gutters in Thornton, CO',
   headline: 'Gutters in Thornton, CO',
   lead:
-    "Between spring downpours, summer hailstorms, winter snow, and Colorado's frequent temperature swings, Thornton gutters have an important job to do year-round. At Mile High Gutter, we install and service gutters in Thornton, CO with honest recommendations and quality workmanship that help keep water moving away from your home. As a trusted Thornton gutter company, we'll help you choose the solution that fits your property.",
+    "Spring downpours, summer hail, and winter snow keep Thornton gutters working year-round. At Mile High Gutter, we install and service gutters in Thornton, CO with honest recommendations and quality workmanship.",
   hideServicesGrid: true,
   showServiceAreaCities: false,
   mapEmbedUrl:

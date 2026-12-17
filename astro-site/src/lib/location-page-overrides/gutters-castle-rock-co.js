@@ -8,7 +8,7 @@ export const guttersCastleRockCo = {
   eyebrow: 'Gutters in Castle Rock',
   headline: 'Gutters in Castle Rock',
   lead:
-    "Castle Rock's higher elevation and open terrain mean your gutters have to handle strong winds, frequent hailstorms, heavy snow, and rapid snowmelt. At Mile High Gutter, we provide dependable gutters in Castle Rock with honest recommendations and quality workmanship that help protect your home from water damage season after season. As a trusted Castle Rock gutter company, we'll help you find the right solution for your property.",
+    "Strong winds, frequent hail, heavy snow, and rapid snowmelt are hard on Castle Rock gutters. At Mile High Gutter, we provide dependable gutters in Castle Rock with honest recommendations and quality workmanship that help protect your home season after season.",
   hideServicesGrid: true,
   showServiceAreaCities: false,
   mapEmbedUrl:

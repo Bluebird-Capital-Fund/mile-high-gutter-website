@@ -8,7 +8,7 @@ export const guttersFortCollinsCo = {
   eyebrow: 'Gutters in Fort Collins',
   headline: 'Gutters in Fort Collins',
   lead:
-    "Fort Collins homeowners see everything from spring rain and hail to strong Chinook winds and heavy winter snow. Those changing conditions can quickly expose weak gutter systems, especially on homes surrounded by mature trees or properties with larger rooflines. At Mile High Gutter, we install and service gutters in Fort Collins with a focus on long-term performance, honest recommendations, and quality workmanship that helps protect your home through every season. As a trusted Fort Collins gutter company, we're here to help you make informed decisions.",
+    "Fort Collins homes see spring rain, hail, strong Chinook winds, and heavy winter snow. At Mile High Gutter, we install and service gutters in Fort Collins with honest recommendations and quality workmanship that help protect your home through every season.",
   hideServicesGrid: true,
   showServiceAreaCities: false,
   mapEmbedUrl:

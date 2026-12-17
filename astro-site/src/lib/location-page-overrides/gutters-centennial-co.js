@@ -8,7 +8,7 @@ export const guttersCentennialCo = {
   eyebrow: 'Gutters in Centennial, CO',
   headline: 'Gutters in Centennial, CO',
   lead:
-    "Centennial homeowners know that one afternoon storm or a heavy spring downpour can put a lot of stress on a gutter system. At Mile High Gutter, we provide dependable gutters in Centennial, CO with honest recommendations and quality workmanship that help protect your home for years to come. As a trusted Centennial gutter company, we're here to help you make the right decision for your property.",
+    "An afternoon storm or a heavy spring downpour can stress a Centennial gutter system. At Mile High Gutter, we provide dependable gutters in Centennial, CO with honest recommendations and quality workmanship.",
   hideServicesGrid: true,
   showServiceAreaCities: false,
   mapEmbedUrl:

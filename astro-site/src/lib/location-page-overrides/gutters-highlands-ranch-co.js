@@ -8,7 +8,7 @@ export const guttersHighlandsRanchCo = {
   eyebrow: 'Gutters in Highlands Ranch',
   headline: 'Gutters in Highlands Ranch',
   lead:
-    "In Highlands Ranch, heavy spring rain, summer hail, winter snow, and fast snowmelt all put pressure on gutters throughout the year. At Mile High Gutter, we provide dependable gutters in Highlands Ranch with honest recommendations and quality workmanship that help protect your home from unnecessary water damage. As a trusted Highlands Ranch gutter company, we're here to help you choose the right solution for your property.",
+    "Heavy spring rain, summer hail, and fast snowmelt put pressure on Highlands Ranch gutters. At Mile High Gutter, we provide dependable gutters in Highlands Ranch with honest recommendations and quality workmanship.",
   hideServicesGrid: true,
   showServiceAreaCities: false,
   mapEmbedUrl:

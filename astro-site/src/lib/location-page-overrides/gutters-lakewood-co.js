@@ -8,7 +8,7 @@ export const guttersLakewoodCo = {
   eyebrow: 'Gutters in Lakewood, CO',
   headline: 'Gutters in Lakewood, CO',
   lead:
-    "Lakewood's location along the foothills means homeowners experience everything from strong wind gusts and afternoon thunderstorms to heavy spring snow and rapid snowmelt. At Mile High Gutter, we provide dependable gutters in Lakewood, CO with honest recommendations and quality workmanship that help protect your home through every season. As a trusted Lakewood gutter company, we'll help you find the right solution for your property.",
+    "Foothills winds, afternoon thunderstorms, and spring snowmelt put Lakewood gutters to the test. At Mile High Gutter, we provide dependable gutters in Lakewood, CO with honest recommendations and quality workmanship that help protect your home through every season.",
   hideServicesGrid: true,
   showServiceAreaCities: false,
   mapEmbedUrl:

@@ -2730,10 +2730,10 @@ form[data-lead-form] button[type="submit"].is-busy {
 
   .hero-split:has([data-lead-form="city-hero"]) .hero-lead,
   .hero-split:has([data-lead-form="location-hero"]) .hero-lead {
-    font-size: 1.05rem;
-    line-height: 1.4;
+    font-size: 1rem;
+    line-height: 1.35;
     min-height: 0;
-    margin: 0 0 var(--space-md);
+    margin: 0 0 0.75rem;
   }
 
   .hero-split:has([data-lead-form="city-hero"]) .hero-actions,
@@ -2775,7 +2775,7 @@ form[data-lead-form] button[type="submit"].is-busy {
 
 @media (max-width: 768px) {
   .home-hero.hero-split {
-    padding-top: var(--space-lg);
+    padding-top: 0.7rem;
     overflow: visible;
   }
 
@@ -2792,17 +2792,27 @@ form[data-lead-form] button[type="submit"].is-busy {
 
   .home-hero .hero-eyebrow {
     white-space: normal;
-    line-height: 1.35;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    margin: 0 0 0.3rem;
   }
 
   .home-hero .hero-lead-list {
-    font-size: 1.05rem;
-    gap: 0.2rem;
-    margin-bottom: 1.15rem;
+    font-size: 0.98rem;
+    line-height: 1.32;
+    gap: 0.1rem;
+    margin-bottom: 0.75rem;
   }
 
   .home-hero h1 {
-    font-size: clamp(1.45rem, 6vw, 1.85rem);
+    font-size: 1.42rem;
+    line-height: 1.15;
+    margin: 0 0 0.45rem;
+  }
+
+  .home-hero .hero-actions .btn-lg {
+    padding: 0.75rem 1.1rem;
   }
 }
 

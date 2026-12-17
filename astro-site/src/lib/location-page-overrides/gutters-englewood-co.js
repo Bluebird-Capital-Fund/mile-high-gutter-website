@@ -8,7 +8,7 @@ export const guttersEnglewoodCo = {
   eyebrow: 'Gutters in Englewood, CO',
   headline: 'Gutters in Englewood, CO',
   lead:
-    "Englewood's established neighborhoods, mature trees, and changing Colorado weather can all affect how well your gutters perform. A system that works well in the summer may struggle during fall leaf drop or after a heavy spring storm. At Mile High Gutter, we provide dependable gutters in Englewood, CO with honest recommendations and quality workmanship that help protect your home year-round. As a trusted Englewood gutter company, we'll help you find the solution that fits your property.",
+    "Mature trees and changing Colorado weather can strain Englewood gutters through the year. At Mile High Gutter, we provide dependable gutters in Englewood, CO with honest recommendations and quality workmanship that help protect your home year-round.",
   hideServicesGrid: true,
   showServiceAreaCities: false,
   mapEmbedUrl:

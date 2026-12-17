@@ -8,7 +8,7 @@ export const guttersAuroraCo = {
   eyebrow: 'Gutters in Aurora, CO',
   headline: 'Gutters in Aurora, CO',
   lead:
-    "Aurora covers a large area, and homes throughout the city experience everything from intense summer thunderstorms and hail to snowy winters and windy spring days. Those changing conditions can put a lot of demand on your gutter system. At Mile High Gutter, we provide dependable gutters in Aurora, CO with honest recommendations and quality workmanship that help protect your home through every season. As a trusted Aurora gutter company, we'll help you choose the right solution for your property.",
+    "Aurora covers a large area, and homes here face intense thunderstorms, hail, and snowy winters. At Mile High Gutter, we provide dependable gutters in Aurora, CO with honest recommendations and quality workmanship that help protect your home through every season.",
   hideServicesGrid: true,
   showServiceAreaCities: false,
   mapEmbedUrl:

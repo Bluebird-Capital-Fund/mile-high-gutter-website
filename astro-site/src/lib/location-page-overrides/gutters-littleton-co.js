@@ -8,7 +8,7 @@ export const guttersLittletonCo = {
   eyebrow: 'Gutters in Littleton',
   headline: 'Gutters in Littleton',
   lead:
-    "Littleton's tree-lined neighborhoods, older homes, and changing Colorado weather make a dependable gutter system an important part of protecting your property. At Mile High Gutter, we provide reliable gutters in Littleton with honest recommendations and quality workmanship that help protect your home season after season. As a trusted Littleton gutter company, we're here to help you find the right solution for your property.",
+    "Tree-lined neighborhoods and changing weather make a dependable gutter system important in Littleton. At Mile High Gutter, we provide reliable gutters in Littleton with honest recommendations and quality workmanship.",
   hideServicesGrid: true,
   showServiceAreaCities: false,
   mapEmbedUrl:

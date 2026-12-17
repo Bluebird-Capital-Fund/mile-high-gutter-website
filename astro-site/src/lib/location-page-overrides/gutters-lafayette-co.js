@@ -8,7 +8,7 @@ export const guttersLafayetteCo = {
   eyebrow: 'Gutters in Lafayette, CO',
   headline: 'Gutters in Lafayette, CO',
   lead:
-    "Lafayette homeowners know Colorado weather doesn't stay the same for long. Combined with mature trees found throughout many neighborhoods, these conditions can put extra strain on your gutter system. At Mile High Gutter, we provide dependable gutters in Lafayette, CO with honest recommendations and quality workmanship that help protect your home year-round. As a trusted Lafayette gutter company, we'll help you choose the right solution for your property.",
+    "Colorado weather and mature trees put extra strain on Lafayette gutters. At Mile High Gutter, we provide dependable gutters in Lafayette, CO with honest recommendations and quality workmanship that help protect your home year-round.",
   hideServicesGrid: true,
   showServiceAreaCities: false,
   mapEmbedUrl:
