@@ -365,7 +365,10 @@
     {
       "source": "/lp/free-gutter-inspection/:path*/",
       "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/free-gutter-inspection/:path*/"
-    }
+    },
+    { "source": "/lp/pay-in-2028", "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/pay-in-2028/" },
+    { "source": "/lp/pay-in-2028/", "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/pay-in-2028/" },
+    { "source": "/lp/pay-in-2028/:path*", "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/pay-in-2028/:path*" }
   ],
   "functions": {
     "api/lead.js": {
