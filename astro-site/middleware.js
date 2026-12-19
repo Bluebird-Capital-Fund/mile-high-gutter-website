@@ -5,15 +5,13 @@
 const ORIGIN = 'https://bluebird-mile-high-gutter.vercel.app';
 
 export const config = {
-  matcher: ['/lp/free-gutter-inspection', '/lp/free-gutter-inspection/:path(.*)'],
+  matcher: ['/lp/free-gutter-inspection', '/lp/free-gutter-inspection/:path(.*)', '/lp/pay-in-2028', '/lp/pay-in-2028/:path(.*)'],
 };
 
 export default function middleware(request) {
   const incoming = new URL(request.url);
   const destination = new URL(incoming.pathname + incoming.search, ORIGIN);
-  if (incoming.pathname === '/lp/free-gutter-inspection') {
-    destination.pathname = '/lp/free-gutter-inspection/';
-  }
+  if (incoming.pathname === '/lp/free-gutter-inspection' || incoming.pathname === '/lp/pay-in-2028') { destination.pathname = incoming.pathname + '/'; }
   return new Response(null, {
     headers: {
       'x-middleware-rewrite': destination.toString(),
