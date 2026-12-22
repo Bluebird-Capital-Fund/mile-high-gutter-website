@@ -3,6 +3,7 @@
  * Inner page shell for /blog/ listing (header, page heading, slot, footer).
  */
 import BaseLayout from '../layouts/BaseLayout.astro'
+import NavDropdownLinks from './NavDropdownLinks.astro'
 import FooterSocialIcon from './FooterSocialIcon.astro'
 import FooterContactInfo from './FooterContactInfo.astro'
 import LeadFormSmsConsent from './LeadFormSmsConsent.astro'
@@ -115,13 +116,7 @@ const {
                       </button>
                     )}
                     <ul class="nav-dropdown-menu" id={ddId} role="menu">
-                      {dropdown.map((link) => (
-                        <li role="none">
-                          <a href={asStr(link.href)} role="menuitem">
-                            {asStr(link.label)}
-                          </a>
-                        </li>
-                      ))}
+                      <NavDropdownLinks dropdown={dropdown} />
                     </ul>
                   </div>
                 )

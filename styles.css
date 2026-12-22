@@ -404,6 +404,80 @@ a:hover {
   background: rgba(82, 123, 189, 0.08);
 }
 
+.nav-dropdown-submenu {
+  position: relative;
+}
+
+.nav-dropdown-submenu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.5rem var(--space-lg);
+  border: 0;
+  background: #eef3f8;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-dropdown-submenu-toggle:hover,
+.nav-dropdown-submenu:focus-within .nav-dropdown-submenu-toggle {
+  color: var(--color-accent);
+}
+
+.nav-dropdown-submenu-arrow {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 5px solid currentColor;
+  opacity: 0.7;
+}
+
+.nav-dropdown-submenu-menu {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: var(--space-sm) 0;
+  min-width: 10rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  position: absolute;
+  top: 0;
+  left: 100%;
+  z-index: 210;
+}
+
+.nav-dropdown-submenu-menu a {
+  display: block;
+  padding: 0.5rem var(--space-lg);
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.nav-dropdown-submenu-menu a:hover {
+  color: var(--color-accent);
+  background: rgba(82, 123, 189, 0.08);
+}
+
+@media (min-width: 1121px) {
+  .nav-dropdown-submenu:hover .nav-dropdown-submenu-menu,
+  .nav-dropdown-submenu:focus-within .nav-dropdown-submenu-menu,
+  .nav-dropdown-submenu.is-open .nav-dropdown-submenu-menu {
+    display: block;
+  }
+}
+
 @media (min-width: 1121px) {
   /* Invisible “bridge” so moving from the button to the menu doesn’t leave :hover */
   .nav-dropdown::before {
@@ -574,6 +648,31 @@ a:hover {
     display: block;
     padding: 0.5rem 0 0.5rem var(--space-lg);
     text-align: left;
+  }
+
+  .nav.is-open .nav-dropdown-submenu-toggle {
+    padding: 0.5rem 0 0.5rem var(--space-lg);
+    background: transparent;
+  }
+
+  .nav.is-open .nav-dropdown-submenu-menu {
+    position: static;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .nav.is-open .nav-dropdown-submenu.is-open .nav-dropdown-submenu-menu {
+    display: block;
+  }
+
+  .nav.is-open .nav-dropdown-submenu-menu a {
+    padding-left: calc(var(--space-lg) + var(--space-md));
   }
 }
 

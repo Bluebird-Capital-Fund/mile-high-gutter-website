@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
+import NavDropdownLinks from '../../components/NavDropdownLinks.astro'
 import FooterSocialIcon from '../../components/FooterSocialIcon.astro'
 import FooterContactInfo from '../../components/FooterContactInfo.astro'
 import LeadFormSmsConsent from '../../components/LeadFormSmsConsent.astro'
@@ -157,13 +158,7 @@ const canonicalHref = `https://www.milehighgutter.com/${slug}/`
                       </button>
                     )}
                     <ul class="nav-dropdown-menu" id={ddId} role="menu">
-                      {dropdown.map((link) => (
-                        <li role="none">
-                          <a href={asStr(link.href)} role="menuitem">
-                            {asStr(link.label)}
-                          </a>
-                        </li>
-                      ))}
+                      <NavDropdownLinks dropdown={dropdown} />
                     </ul>
                   </div>
                 )

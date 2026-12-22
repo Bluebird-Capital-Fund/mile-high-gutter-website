@@ -160,7 +160,16 @@ export function assertSanityHomepage(settings, homePage) {
       dropdown.forEach((link, j) => {
         const l = reqObj(`${headerSourcePath}.navItems[${i}].dropdown[${j}]`, link)
         reqStr(`${headerSourcePath}.navItems[${i}].dropdown[${j}].label`, l.label)
-        reqStr(`${headerSourcePath}.navItems[${i}].dropdown[${j}].href`, l.href)
+        const nested = l.dropdown
+        if (Array.isArray(nested) && nested.length > 0) {
+          nested.forEach((child, k) => {
+            const c = reqObj(`${headerSourcePath}.navItems[${i}].dropdown[${j}].dropdown[${k}]`, child)
+            reqStr(`${headerSourcePath}.navItems[${i}].dropdown[${j}].dropdown[${k}].label`, c.label)
+            reqStr(`${headerSourcePath}.navItems[${i}].dropdown[${j}].dropdown[${k}].href`, c.href)
+          })
+        } else {
+          reqStr(`${headerSourcePath}.navItems[${i}].dropdown[${j}].href`, l.href)
+        }
       })
     } else {
       reqStr(`${headerSourcePath}.navItems[${i}].href`, item.href)

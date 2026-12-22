@@ -75,6 +75,22 @@ const FOOTER_SERVICE_LINKS = [
   { label: 'Roof Installation', href: '/products-services/roofing-installation-denver-co/' },
 ]
 
+const OUR_LOCATIONS_NAV_ITEM = {
+  label: 'Our Locations',
+  dropdown: [
+    { label: 'Denver', href: '/' },
+    { label: 'Boulder', href: '/locations/boulder-co/' },
+  ],
+}
+
+function ensureAboutLocations(navItems) {
+  return navItems.map((nav) => {
+    if (!isLabel(nav, 'about us') || !Array.isArray(nav.dropdown)) return nav
+    const without = nav.dropdown.filter((link) => !isLabel(link, 'our locations'))
+    return { ...nav, dropdown: [...without, OUR_LOCATIONS_NAV_ITEM] }
+  })
+}
+
 const ROOFING_NAV_ITEM = {
   label: 'Roofing',
   parentHref: '/products-services/roofing-denver-co/',
@@ -155,6 +171,7 @@ function normalizeHeader(header) {
     navItems = ensureLabeledNavItem(navItems, SERVICES_NAV_ITEM, null)
     navItems = ensureLabeledNavItem(navItems, ROOFING_NAV_ITEM, 'Gutters')
     navItems = placeReviewsAfterRoofing(navItems)
+    navItems = ensureAboutLocations(navItems)
   }
   return { ...header, navItems }
 }

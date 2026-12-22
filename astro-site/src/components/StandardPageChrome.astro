@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
+import NavDropdownLinks from './NavDropdownLinks.astro'
 import FooterSocialIcon from './FooterSocialIcon.astro'
 import FooterHoursRow from './FooterHoursRow.astro'
 import FooterContactInfo from './FooterContactInfo.astro'
@@ -124,13 +125,7 @@ const pageIdPrefix = `std-${String(navDdPrefix).replace(/[^a-z0-9-]/gi, '_')}`
                       </button>
                     )}
                     <ul class="nav-dropdown-menu" id={ddId} role="menu">
-                      {dropdown.map((link) => (
-                        <li role="none">
-                          <a href={asStr(link.href)} role="menuitem">
-                            {asStr(link.label)}
-                          </a>
-                        </li>
-                      ))}
+                      <NavDropdownLinks dropdown={dropdown} />
                     </ul>
                   </div>
                 )

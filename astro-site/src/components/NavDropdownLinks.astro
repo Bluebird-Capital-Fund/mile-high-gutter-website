@@ -1,0 +1,50 @@
+---
+import { asStr } from '../lib/sanity-strings.js'
+
+interface NavLink {
+  label?: string
+  href?: string
+  dropdown?: NavLink[]
+}
+
+interface Props {
+  dropdown?: NavLink[]
+}
+
+const { dropdown = [] } = Astro.props
+---
+
+{dropdown.map((link) => {
+  const nested = Array.isArray(link.dropdown) ? link.dropdown : []
+  if (nested.length > 0) {
+    return (
+      <li role="none" class="nav-dropdown-submenu" data-nav-submenu>
+        <button
+          type="button"
+          class="nav-dropdown-submenu-toggle"
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          <span>{asStr(link.label)}</span>
+          <span class="nav-dropdown-submenu-arrow" aria-hidden="true"></span>
+        </button>
+        <ul class="nav-dropdown-submenu-menu" role="menu">
+          {nested.map((child) => (
+            <li role="none">
+              <a href={asStr(child.href)} role="menuitem">
+                {asStr(child.label)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </li>
+    )
+  }
+  return (
+    <li role="none">
+      <a href={asStr(link.href)} role="menuitem">
+        {asStr(link.label)}
+      </a>
+    </li>
+  )
+})}

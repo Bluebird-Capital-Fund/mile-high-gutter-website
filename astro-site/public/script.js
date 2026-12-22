@@ -123,6 +123,11 @@
           t.setAttribute('aria-expanded', 'false');
         }
       });
+      nav.querySelectorAll('[data-nav-submenu]').forEach(function (sub) {
+        sub.classList.remove('is-open');
+        var st = sub.querySelector('.nav-dropdown-submenu-toggle');
+        if (st) st.setAttribute('aria-expanded', 'false');
+      });
     }
 
     navToggle.addEventListener('click', function () {
@@ -150,6 +155,31 @@
           }
         });
         dropdown.classList.toggle('is-open', opening);
+        toggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        if (!opening) {
+          dropdown.querySelectorAll('[data-nav-submenu]').forEach(function (sub) {
+            sub.classList.remove('is-open');
+            var st = sub.querySelector('.nav-dropdown-submenu-toggle');
+            if (st) st.setAttribute('aria-expanded', 'false');
+          });
+        }
+      });
+    });
+
+    nav.querySelectorAll('[data-nav-submenu]').forEach(function (submenu) {
+      var toggle = submenu.querySelector('.nav-dropdown-submenu-toggle');
+      if (!toggle) return;
+      toggle.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!mobileBreakpoint.matches) {
+          var desktopOpen = !submenu.classList.contains('is-open');
+          submenu.classList.toggle('is-open', desktopOpen);
+          toggle.setAttribute('aria-expanded', desktopOpen ? 'true' : 'false');
+          return;
+        }
+        var opening = !submenu.classList.contains('is-open');
+        submenu.classList.toggle('is-open', opening);
         toggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
       });
     });
