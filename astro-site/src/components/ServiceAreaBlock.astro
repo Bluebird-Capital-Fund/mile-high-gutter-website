@@ -14,7 +14,7 @@ interface Props {
   citiesAriaLabel?: string
   showCounties?: boolean
   headingLevel?: 'h1' | 'h2'
-  cities?: { name: string; href: string }[]
+  cities?: { name: string; href?: string }[]
 }
 
 const {
@@ -68,9 +68,13 @@ const introMarkup = asStr(introHtml)
         </>
       ) : null}
       <nav class="service-area-city-buttons" aria-label={citiesAriaLabel}>
-        {cityLinks.map((city) => (
-          <a href={city.href} class="service-area-city-btn">{city.name}</a>
-        ))}
+        {cityLinks.map((city) =>
+          city.href ? (
+            <a href={city.href} class="service-area-city-btn">{city.name}</a>
+          ) : (
+            <span class="service-area-city-btn is-static">{city.name}</span>
+          ),
+        )}
       </nav>
     </div>
   </div>
