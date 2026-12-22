@@ -87,7 +87,11 @@ function ensureAboutLocations(navItems) {
   return navItems.map((nav) => {
     if (!isLabel(nav, 'about us') || !Array.isArray(nav.dropdown)) return nav
     const without = nav.dropdown.filter((link) => !isLabel(link, 'our locations'))
-    return { ...nav, dropdown: [...without, OUR_LOCATIONS_NAV_ITEM] }
+    const serviceAreaIdx = without.findIndex((link) => isLabel(link, 'service area'))
+    const insertAt = serviceAreaIdx >= 0 ? serviceAreaIdx + 1 : without.length
+    const dropdown = without.slice()
+    dropdown.splice(insertAt, 0, OUR_LOCATIONS_NAV_ITEM)
+    return { ...nav, dropdown }
   })
 }
 
