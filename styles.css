@@ -1943,9 +1943,7 @@ ul.hero-lead-list strong {
 .footer .footer-estimate.section.contact {
   background: var(--color-bg-alt);
   color: var(--color-text);
-  margin-left: calc(-1 * var(--space-xl));
-  margin-right: calc(-1 * var(--space-xl));
-  width: calc(100% + 2 * var(--space-xl));
+  width: 100%;
   max-width: none;
   box-sizing: border-box;
   margin-bottom: var(--space-3xl);
@@ -3649,7 +3647,7 @@ form[data-lead-form] button[type="submit"].is-busy {
 .contact-banner-split {
   background: #fff;
   position: relative;
-  overflow: visible;
+  overflow: hidden;
   padding-top: var(--space-4xl);
   padding-bottom: var(--space-4xl);
 }
