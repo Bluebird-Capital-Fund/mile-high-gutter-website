@@ -14,6 +14,7 @@ interface Props {
   citiesAriaLabel?: string
   showCounties?: boolean
   headingLevel?: 'h1' | 'h2'
+  cities?: { name: string; href: string }[]
 }
 
 const {
@@ -28,7 +29,9 @@ const {
   citiesAriaLabel = 'Gutter services by city',
   showCounties = false,
   headingLevel = 'h2',
+  cities,
 } = Astro.props
+const cityLinks = Array.isArray(cities) && cities.length ? cities : SERVICE_AREA_CITIES
 const Heading = headingLevel === 'h1' ? 'h1' : 'h2'
 const introMarkup = asStr(introHtml)
 ---
@@ -65,7 +68,7 @@ const introMarkup = asStr(introHtml)
         </>
       ) : null}
       <nav class="service-area-city-buttons" aria-label={citiesAriaLabel}>
-        {SERVICE_AREA_CITIES.map((city) => (
+        {cityLinks.map((city) => (
           <a href={city.href} class="service-area-city-btn">{city.name}</a>
         ))}
       </nav>

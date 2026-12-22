@@ -1,108 +1,1210 @@
 ---
-import StandardPageChrome from '../../../components/StandardPageChrome.astro'
-import { getSiteSettings } from '../../../lib/site-settings.js'
-import { asStr, mediaUrl } from '../../../lib/sanity-strings.js'
-import { heroBackgroundFor } from '../../../lib/hero-backgrounds.js'
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+import UniquePointIcon from '../../../components/UniquePointIcon.astro'
+import FooterSocialIcon from '../../../components/FooterSocialIcon.astro'
+import FooterContactInfo from '../../../components/FooterContactInfo.astro'
+import FooterHoursRow from '../../../components/FooterHoursRow.astro'
+import LeadFormSmsConsent from '../../../components/LeadFormSmsConsent.astro'
+import OfferBarMessage from '../../../components/OfferBarMessage.astro'
+import FooterSupportBar from '../../../components/FooterSupportBar.astro'
+import LpHeroLead from '../../../components/LpHeroLead.astro'
+import { isContactFooterColumnHeading } from '../../../lib/footer-contact-heading.js'
+import { GROQ_HOME_PAGE, sanity } from '../../../lib/sanity.js'
+import { getSiteSettings, mergeHeaderFromSettings } from '../../../lib/site-settings.js'
+import {
+  asStr,
+  asStrArray,
+  applyTemplate,
+  escapeHtml,
+  mediaUrl,
+  statLookup,
+} from '../../../lib/sanity-strings.js'
+import { assertSanityHomepage } from '../../../lib/assert-sanity-homepage.js'
+import { sanitizeCmsHtml } from '../../../lib/sanitize-cms-html.js'
+import { reviewCountDisplay as canonicalReviewCountDisplay } from '../../../lib/review-count.js'
+import ServiceAreaBlock from '../../../components/ServiceAreaBlock.astro'
+const boulderAreaCities = [
+  { name: 'Boulder', href: '/gutters-boulder-co/' },
+  { name: 'Louisville', href: '/locations/boulder-co/' },
+  { name: 'Lafayette', href: '/gutters-lafayette-co/' },
+  { name: 'Superior', href: '/locations/boulder-co/' },
+  { name: 'Broomfield', href: '/gutters-broomfield-co/' },
+  { name: 'Longmont', href: '/locations/boulder-co/' },
+  { name: 'Erie', href: '/locations/boulder-co/' },
+  { name: 'Nederland', href: '/locations/boulder-co/' },
+  { name: 'Lyons', href: '/locations/boulder-co/' },
+  { name: 'Niwot', href: '/locations/boulder-co/' },
+]
+const boulderAreaIntroHtml =
+  'We serve residential and commercial properties throughout Boulder and nearby communities, including gutters in Louisville, <a href="/gutters-lafayette-co/">Lafayette</a>, Superior, <a href="/gutters-broomfield-co/">Broomfield</a>, Longmont, Erie, Nederland, Lyons, and Niwot.'
+import HeaderMobileActions from '../../../components/HeaderMobileActions.astro'
+import FinancingBanner from '../../../components/FinancingBanner.astro'
 
-const settings = await getSiteSettings()
-const phoneDisplay = asStr(settings?.business?.phoneDisplay) || '(720) 580-9350'
-const phoneTel = asStr(settings?.business?.phoneTel) || '7205809350'
-const telHref = `tel:${phoneTel}`
-const heroBgSrc = heroBackgroundFor('locations-boulder-co')
-const heroBgStyle = heroBgSrc
-  ? `background-image: linear-gradient(135deg, rgba(56, 69, 85, 0.88) 0%, rgba(56, 69, 85, 0.84) 50%, rgba(56, 69, 85, 0.88) 100%), url("${mediaUrl(heroBgSrc)}"); background-size: cover; background-position: center; background-repeat: no-repeat;`
-  : undefined
+const [settings, homePage] = await Promise.all([
+  getSiteSettings(),
+  sanity.fetch(GROQ_HOME_PAGE),
+])
+
+assertSanityHomepage(settings, homePage)
+
+const business = settings.business
+const statsValues = settings.statsValues
 const mapEmbedUrl =
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d97767.37383206745!2d-105.3223034466831!3d40.025634368892575!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x876b8d4e278dafd3%3A0xc8393b7ca01b8058!2sBoulder%2C%20CO%2C%20USA!5e0!3m2!1sen!2sus!4v1786649655900!5m2!1sen!2sus'
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3055.5750751241594!2d-105.25157139999999!3d40.0179382!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x876c86519e2334d3%3A0x847c20321310fc88!2sMile%20High%20Gutter%20%26%20Roofing!5e0!3m2!1sen!2scl!4v1797974911294!5m2!1sen!2scl'
+
+const companyName = asStr(business?.companyName).replace(/\s+Denver\s*$/i, '') || 'Mile High Gutter'
+const phoneDisplay = asStr(business?.phoneDisplay)
+const tel = asStr(business?.phoneTel)
+const email = asStr(business?.email)
+const address = '1800 30th St #220M, Boulder, CO 80301, United States'
+const addressHref =
+  'https://www.google.com/maps/search/?api=1&query=1800+30th+St+%23220M%2C+Boulder%2C+CO+80301'
+const descriptionShort =
+  'Family-owned and serving Boulder and nearby communities for 40+ years. Quality gutter and drainage solutions backed by honest recommendations, knowledgeable service, and a free consultation.'
+const copyrightHref = asStr(business?.copyrightSiteUrl)
+const logoBlack = asStr(business?.logoHorizontalBlack)
+const logoWhite = asStr(business?.logoHorizontalWhite)
+
+const pageTitle = 'Best Roofing & Gutter Company in Boulder | Book Consultation'
+const pageDescription =
+  'Need a reliable gutter company Boulder homeowners trust? Get professional gutter installation, repair, cleaning, and more. Book a free consultation.'
+
+const hp = homePage
+const header = mergeHeaderFromSettings(settings, hp.header)
+const offerBar = header?.offerBar
+const navItems = header?.navItems
+const hero = hp.hero
+const brandsMarquee = hp.brandsMarquee
+const projects = {
+  ...hp.projects,
+  headline: 'Our Boulder Area Gutter & Roofing Projects',
+  slides: [
+    {
+      imageSrc: 'Media (MHG)/Images (Mile High)/mile-high-gutters-broomfield-suburban-home-gutters.webp',
+      imageAlt: 'Suburban home gutters in Broomfield',
+      location: 'Broomfield, CO',
+    },
+    {
+      imageSrc:
+        'Media (MHG)/Images (Mile High)/mile-high-gutters-broomfield-co-home-gutter-replacement-project-exterior-finished-view.webp',
+      imageAlt: 'Finished gutter replacement on a Broomfield home',
+      location: 'Broomfield, CO',
+    },
+    {
+      imageSrc:
+        'Media (MHG)/Images (Mile High)/mile-high-gutters-golden-co-large-luxury-residence-with-multiple-gables-and-integrated-gutter-system-in-clear-sunshine.webp',
+      imageAlt: 'Large residence with an integrated gutter system in Golden',
+      location: 'Golden, CO',
+    },
+  ],
+}
+const whyChoose = {
+  ...hp.whyChoose,
+  imageSrc: 'Media (MHG)/Images (Mile High)/mile-high-gutters-broomfield-suburban-home-gutters.webp',
+  imageAlt: 'Suburban home with professionally installed gutters near Boulder',
+  headline: 'Reliable Boulder Gutter Company',
+  lead:
+    'From repairs to full gutter replacements, Mile High Gutter provides quality workmanship, honest recommendations, and clear communication across Boulder and nearby communities.',
+  bullets: [
+    {
+      title: '40+ Years of Local Experience:',
+      text: 'We understand foothill weather, including afternoon storms, pine needles, and snowmelt, and how to build gutter systems for reliable drainage.',
+    },
+    {
+      title: 'Complete Gutter and Roofing Solutions:',
+      text: '<a href="/products-services/gutter-cleaning-denver-co/">Boulder gutter cleaning</a>, gutter installation, repairs, guards, downspouts, and <a href="/products-services/denver-roof-repair-co/">roof repairs in Boulder</a> for residential and commercial properties.',
+    },
+    {
+      title: 'Honest, Knowledgeable Service:',
+      text: 'Our experienced estimators recommend what makes sense for your property without unnecessary upselling.',
+    },
+  ],
+  note: 'Trusted Boulder gutter services designed to protect your property and provide lasting value. Book a free consultation with Mile High Gutter today.',
+  stamp: {
+    ...hp.whyChoose?.stamp,
+    homesCountTemplate: 'Over {{count}}',
+    line2: 'Projects Completed',
+    line3: 'Across Boulder and Nearby Communities.',
+  },
+}
+const whyStamp = whyChoose?.stamp
+const whyCtas = whyChoose?.ctas
+const services = {
+  ...hp.services,
+  headline: 'Our Gutter Services in Boulder',
+  items: [
+    {
+      number: '01',
+      title: 'Gutter Installation',
+      description:
+        'Quality gutter systems designed for Boulder properties to manage foothill rain, wind, and snowmelt and direct water safely away from your home.',
+    },
+    {
+      number: '02',
+      title: 'Gutter Repair',
+      description:
+        'We identify the cause of leaks, poor drainage, and failing sections, then recommend the right repair to restore proper water flow.',
+    },
+    {
+      number: '03',
+      title: 'Gutter Cleaning',
+      description:
+        'Professional cleaning removes cottonwood leaves, pine needles, and buildup to help prevent clogs, overflow, and unnecessary wear on your gutter system.',
+    },
+    {
+      number: '04',
+      title: 'Gutter Guards',
+      description:
+        'Keep leaves, pine needles, and debris out of your gutters, reduce recurring clogs, and help your system drain properly with professionally installed gutter guards.',
+    },
+    {
+      number: '05',
+      title: 'French Drains',
+      description:
+        'Improve drainage around your property with a French drain system designed to redirect excess water away from foundations, landscaping, and other problem areas.',
+      href: '/products-services/french-drain-denver-co/',
+    },
+    {
+      number: '06',
+      title: 'Soffit & Fascia',
+      description:
+        'Repair damaged or deteriorated soffit and fascia to support your gutter system and help protect vulnerable areas along your roofline.',
+    },
+  ],
+}
+const about = {
+  ...hp.about,
+  headline: 'Trusted Roofing & Gutter Contractors in Boulder',
+  lead:
+    'Our experienced gutter contractors in Boulder provide reliable solutions backed by 40+ years of local experience and a focus on long-term property protection.',
+  bullets: [
+    'Honest Recommendations: Knowledgeable estimators help you choose the right solution for your property without unnecessary upselling.',
+    'Quality Workmanship: Durable gutter installation, repair, cleaning, guards, and drainage solutions built for long-term performance.',
+    'Clear Communication: Straightforward estimates and dependable communication from consultation through project completion.',
+  ],
+}
+const aboutVideo = about?.video
+const aboutVideoSource = asStr(aboutVideo?.sourceSrc).trim().toLowerCase()
+const aboutVideoPosterOnly =
+  aboutVideoSource === 'poster-only' || aboutVideoSource === 'none'
+const uniquePoints = {
+  ...hp.uniquePoints,
+  headline: 'Why Choose Our Boulder Gutter Company?',
+  items: [
+    {
+      iconId: 'clock',
+      title: '40+ Years of Experience',
+      description:
+        'We have served Colorado homeowners since 1984. Our decades of experience help us recommend gutter solutions suited to Boulder properties and foothill weather.',
+    },
+    {
+      iconId: 'clipboard',
+      title: 'Honest Recommendations',
+      description:
+        'Our knowledgeable estimators focus on what your property actually needs. We explain your options clearly without pushing unnecessary work.',
+    },
+    {
+      iconId: 'shield-check',
+      title: 'Quality Workmanship',
+      description:
+        'We focus on careful installation and dependable workmanship on every project. Our goal is to provide durable gutter and drainage solutions that deliver long-term value.',
+    },
+    {
+      iconId: 'message',
+      title: 'Clear Communication',
+      description:
+        'We keep you informed throughout the estimate, scheduling, and installation process. You will know what to expect and what comes next.',
+    },
+    {
+      iconId: 'sparkle',
+      title: 'Long-Term Value',
+      description:
+        'We recommend solutions that improve drainage and help protect your property from water-related damage. The goal is to address the problem properly and help you avoid unnecessary costs over time.',
+    },
+    {
+      iconId: 'package',
+      title: 'Proven Local Experience',
+      description:
+        'Mile High Gutter has completed more than 10,000 projects. Homeowners and businesses in Boulder and nearby communities rely on our team for knowledgeable service and dependable gutter solutions.',
+    },
+  ],
+}
+const statsBar = {
+  ...hp.statsBar,
+  items: Array.isArray(hp.statsBar?.items)
+    ? hp.statsBar.items.map((row) =>
+        asStr(row?.valueKey) === 'statsJobsCompleted'
+          ? { ...row, label: 'Projects' }
+          : row,
+      )
+    : hp.statsBar?.items,
+}
+const contactBanner = {
+  ...hp.contactBanner,
+  headline: 'Book Your Free Consultation',
+  paragraph1:
+    'Call Mile High Gutter or fill out the form to discuss your gutter and drainage needs. Our team will help you understand your options and recommend the right solution for your property.',
+  paragraph2: '',
+}
+const reviews = {
+  ...(settings?.reviews ?? hp.reviews),
+  headline: 'Our Boulder Gutter Company Reviews',
+}
+const reviewsSummary = reviews?.summary
+const reviewValues = reviews?.reviewValues
+const serviceArea = {
+  ...hp.serviceArea,
+  headline: 'Rain Gutters in Boulder and Nearby Communities',
+}
+const team = {
+  ...hp.team,
+  headline: 'Our Boulder Gutter & Roofing Team',
+  members: [
+    {
+      imageSrc: 'Media (MHG)/Team (MHG)/darren-west-general-manager.png',
+      imageAlt: 'Darren West, General Manager at Mile High Gutter',
+      location: 'Boulder, CO',
+      name: 'Darren West',
+      bio: 'General Manager',
+    },
+    {
+      imageSrc: 'Media (MHG)/Team (MHG)/daniel-lead-installer-operations-manager.png',
+      imageAlt: 'Daniel Rayo, Lead Installer and Operations Manager at Mile High Gutter',
+      location: 'Boulder, CO',
+      name: 'Daniel Rayo',
+      bio: 'Lead Installer-Operations Manager',
+    },
+    {
+      imageSrc: 'Media (MHG)/Team (MHG)/brittany-office-manager.png',
+      imageAlt: 'Brittany Rayo, Office Manager at Mile High Gutter',
+      location: 'Boulder, CO',
+      name: 'Brittany Rayo',
+      bio: 'Office Manager',
+    },
+  ],
+}
+const faq = {
+  ...hp.faq,
+  headline: 'Boulder Gutter FAQs',
+  headingId: 'boulder-gutter-faq-heading',
+  items: [
+    {
+      question: 'What warranties do you offer?',
+      answerHtml:
+        '<p>Every gutter installation and repair project completed by Mile High Gutter includes a standard 1-year workmanship warranty. We also offer lifetime warranty options for qualifying projects to provide added long-term protection and peace of mind. Warranty availability and coverage depend on factors such as the scope of the project and your home. Your sales representative can explain the available options and help you choose the warranty that best fits your project.</p>',
+    },
+    {
+      question: 'What are common DIY gutter mistakes in Boulder?',
+      answerHtml:
+        '<p>Common DIY gutter mistakes in Boulder include installing gutters with the wrong pitch, spacing hangers too far apart, undersizing the system, and placing downspouts too close to the foundation. Cleaning gutters without addressing loose fasteners or damaged fascia is another common issue. Because Boulder sees foothill wind, hail, freeze-thaw cycles, and rapid snowmelt, small installation or repair mistakes can quickly lead to leaks, sagging, or water damage.</p>',
+    },
+    {
+      question: 'Are seamless gutters better for Boulder homes?',
+      answerHtml:
+        "<p>Yes. For most Boulder homes, seamless gutters are a reliable choice because they have fewer joints where leaks commonly develop. They are custom-made to fit your home, improving water flow during heavy rain, snowmelt, and seasonal storms. While no gutter system is completely maintenance-free, seamless gutters typically require fewer repairs and perform well in Boulder's changing weather when professionally installed.</p>",
+    },
+    {
+      question: 'How do I know if my gutters need repair or replacement?',
+      answerHtml:
+        "<p>If your Boulder gutters have a few loose hangers, minor leaks, or isolated damage, a repair may be all that's needed. Replacement is often the better option if the system has widespread sagging, repeated leaks, multiple damaged sections, or is no longer properly handling Boulder's heavy rain, snowmelt, and freeze-thaw conditions. A professional inspection can help determine the most practical solution.</p>",
+    },
+    {
+      question: "What type of gutters work best for Boulder's weather?",
+      answerHtml:
+        '<p>For most Boulder homes, professionally installed seamless aluminum gutters are an excellent choice because they resist rust, handle temperature swings well, and provide dependable drainage during rain and snowmelt. The right gutter size, proper slope, and correctly placed downspouts are just as important as the material. Every Boulder home is different, so the best system depends on your roof design and drainage needs.</p>',
+    },
+    {
+      question: "What's the best time of year to clean gutters?",
+      answerHtml:
+        "<p>For most Boulder homes, gutters should be cleaned at least twice a year, typically in late spring and again in late fall after cottonwood leaves and pine needles have dropped. Spring cleaning removes winter debris and prepares your system for summer storms, while fall cleaning helps reduce the risk of clogs, ice buildup, and overflowing gutters before Boulder's freezing temperatures arrive.</p>",
+    },
+  ],
+}
+const footerEstimate = settings?.footerEstimate ?? hp.footerEstimate
+const footerEstimateFields = footerEstimate?.formFields
+const footerBrand = settings?.footerBrand ?? hp.footerBrand
+const footerColumns = settings?.footerColumns ?? hp.footerColumns
+const footerSupport = settings?.footerSupport ?? hp.footerSupport
+const formsCfg = settings?.forms ?? {}
+
+const reviewRating = statLookup(reviewValues, reviewsSummary?.ratingValueKey)
+const reviewCountDisplay = canonicalReviewCountDisplay()
+const reviewsCtaHref = '/reviews/'
+
+const callLabelNav = applyTemplate(asStr(header?.callCtaTemplate), {
+  phoneDisplay,
+})
+const callLabelHero = applyTemplate(asStr(hero?.callCtaTemplate), {
+  phoneDisplay,
+})
+const logoAriaLabel = applyTemplate(asStr(header?.logoAriaLabelTemplate), {
+  companyName,
+})
+
+/** Responsive WebPs under Horizontal/responsive/; 1000w PNG fallback.
+ * Header black logo starts at 960w so "Open image in new tab" is readable; CSS still caps display size. */
+const logoHorizontalRespBase =
+  '/Media%20(MHG)/Logo%20Suite%20(MHG)/Mile%20High%20(Denver%20Colorado)/Horizontal/responsive'
+const logoBlackUrl = mediaUrl(logoBlack)
+const logoWhiteUrl = mediaUrl(logoWhite)
+const useDenverHorizontalLogos =
+  logoBlack.includes('Mile High (Denver Colorado)/Horizontal') &&
+  logoBlack.includes('Black Font Transparent')
+const logoBlackHeaderUrl = useDenverHorizontalLogos
+  ? `${logoHorizontalRespBase}/logo-black-960.webp`
+  : logoBlackUrl
+const logoBlackSrcSet = useDenverHorizontalLogos
+  ? `${logoHorizontalRespBase}/logo-black-960.webp 960w, ${logoBlackUrl} 1000w`
+  : ''
+const logoWhiteSrcSet = useDenverHorizontalLogos
+  ? `${logoHorizontalRespBase}/logo-white-360.webp 360w, ${logoHorizontalRespBase}/logo-white-960.webp 960w, ${logoWhiteUrl} 1000w`
+  : ''
+const logoHeaderSizes =
+  '(max-width: 480px) min(360px, calc(100vw - 96px)), (max-width: 768px) min(420px, calc(100vw - 120px)), 347px'
+const logoFooterSizes = '(max-width: 768px) min(300px, 72vw), 270px'
+
+const telLink = `tel:${tel}`
+
+const homesCountDisplay = applyTemplate(asStr(whyStamp?.homesCountTemplate), {
+  count: statLookup(statsValues, whyStamp?.homesCountKey),
+})
+
+const whyCallLabel = applyTemplate(asStr(whyCtas?.callTemplate), {
+  phoneDisplay,
+})
+const aboutCallLabel = applyTemplate(asStr(about?.ctas?.callTemplate), {
+  phoneDisplay,
+})
+
+const mapIframeTitle = applyTemplate(asStr(serviceArea?.mapIframeTitleTemplate), {
+  companyName,
+})
+
+const layoutBg = hp.layoutBackgrounds
+const heroBgSrc = asStr(layoutBg?.hero?.imageSrc)
+const servicesBgSrc = asStr(layoutBg?.services?.imageSrc)
+const uniquePointsBgSrc = asStr(layoutBg?.uniquePoints?.imageSrc)
+
+const heroBgUrl = mediaUrl(heroBgSrc)
+
+const servicesBgStyle = `background-color: #143980; background-image: linear-gradient(135deg, rgba(20, 57, 128, 0.94) 0%, rgba(26, 74, 158, 0.94) 100%), image-set(url("${responsiveSrc(servicesBgSrc, 800)}") 1x, url("${responsiveSrc(servicesBgSrc, 1200)}") 2x); background-size: cover; background-position: center; background-repeat: no-repeat;`
+
+const uniquePointsBgStyle = `background: var(--color-surface); background-image: url("${mediaUrl(uniquePointsBgSrc)}"); background-size: cover; background-position: center;`
+
+const typedPhrases = asStrArray(hero?.typedPhrases)
+
+const copyrightTemplate = asStr(footerSupport?.copyrightTemplate)
+const copyrightInnerHtml = sanitizeCmsHtml(
+  copyrightTemplate
+    .replace(/\{\{\s*year\s*\}\}/gi, '<span id="year"></span>')
+    .replace(/\{\{\s*companyName\s*\}\}/gi, escapeHtml(companyName))
+).replace(/Mile High Gutter Denver/g, 'Mile High Gutter')
+
+const universalFormFields = footerEstimateFields
+const universalFormAction = asStr(formsCfg?.submitPath) || asStr(footerEstimate?.formAction)
+const universalFormMethod = asStr(footerEstimate?.formMethod)
+const universalFormHeading = asStr(footerEstimate?.headline)
+const universalSubmitLabel = 'Submit'
+const universalFormKicker = asStr(formsCfg?.formKicker) || 'Free Estimate'
+const universalFormAriaLabel = asStr(formsCfg?.formAriaLabel) || 'Lead form'
+const universalRequiredIndicator = asStr(formsCfg?.requiredIndicator) || '*'
+
+const serviceHref = (svc) => {
+  const explicit = asStr(svc?.href)
+  if (explicit) return explicit
+  const title = asStr(svc?.title).toLowerCase().trim()
+  if (!title) return '/products-services/'
+  const knownSlugs = {
+    'gutter installation': 'gutter-installation-denver-co',
+    'gutter repair': 'gutter-repair-denver-co',
+    'gutter cleaning': 'gutter-cleaning-denver-co',
+    'gutter maintenance': 'gutter-maintenance-denver-co',
+    'gutter inspection': 'gutter-inspection-services-denver-co',
+    'gutter inspection services': 'gutter-inspection-services-denver-co',
+    'gutter guards': 'denver-gutter-guards-co',
+    'denver gutter guards': 'denver-gutter-guards-co',
+    'heated gutters': 'snow-ice-solutions-heat-tape-denver-co',
+    'heat tape': 'snow-ice-solutions-heat-tape-denver-co',
+    'copper gutters': 'copper-gutters-denver-co',
+    'aluminum gutters': 'aluminum-gutters-denver-co',
+    'steel gutters': 'steel-gutters-denver-co',
+    'french drains': 'french-drain-denver-co',
+    'french drain': 'french-drain-denver-co',
+    'downspouts': 'gutter-downspouts-denver-co',
+    'gutter downspouts': 'gutter-downspouts-denver-co',
+    'residential gutters': 'residential-gutters-denver-co',
+    'commercial gutters': 'commercial-gutters-denver-co',
+    'custom gutters': 'custom-gutters-denver-co',
+    'gutter snow guard': 'gutter-snow-guard-denver-co',
+    'snow guards': 'gutter-snow-guard-denver-co',
+    'snow guard': 'gutter-snow-guard-denver-co',
+    'soffit & fascia': 'denver-fascia-soffit-repair-co',
+    'soffit and fascia': 'denver-fascia-soffit-repair-co',
+    'fascia and soffit': 'denver-fascia-soffit-repair-co',
+    'fascia and soffit repair': 'denver-fascia-soffit-repair-co',
+  }
+  if (knownSlugs[title]) return `/products-services/${knownSlugs[title]}/`
+  const slug = title
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+  return `/products-services/${slug}-denver-co/`
+}
+
+const reviewAvatarSrc = (author, fallbackSrc) => {
+  const name = asStr(author).toLowerCase()
+  if (name.includes('alex witkowicz')) return '/Media%20(MHG)/Reviews%20(MHG)/responsive/alex-witkowicz-84.webp'
+  if (name.includes('maximilian feeney')) return '/Media%20(MHG)/Reviews%20(MHG)/responsive/maximilian-feeney-84.webp'
+  if (name.includes('michael tinker')) return '/Media%20(MHG)/Reviews%20(MHG)/responsive/michael-tinker-84.webp'
+  if (name.includes('michael mccausey')) return '/Media%20(MHG)/Reviews%20(MHG)/responsive/michael-mccausey-84.webp'
+  return mediaUrl(asStr(fallbackSrc))
+}
+
+function responsiveSet(src) {
+  const raw = asStr(src)
+  if (!raw.endsWith('.webp')) return undefined
+  const base = raw.split('/').pop()?.replace('.webp', '')
+  if (!base) return undefined
+  return `/Media%20(MHG)/Images%20(Mile%20High)/responsive/${base}-320.webp 320w, /Media%20(MHG)/Images%20(Mile%20High)/responsive/${base}-480.webp 480w, /Media%20(MHG)/Images%20(Mile%20High)/responsive/${base}-640.webp 640w, /Media%20(MHG)/Images%20(Mile%20High)/responsive/${base}-800.webp 800w, /Media%20(MHG)/Images%20(Mile%20High)/responsive/${base}-1200.webp 1200w`
+}
+
+function responsiveSrc(src, width = 800) {
+  const raw = asStr(src)
+  if (!raw.endsWith('.webp')) return mediaUrl(raw)
+  const base = raw.split('/').pop()?.replace('.webp', '')
+  if (!base) return mediaUrl(raw)
+  return `/Media%20(MHG)/Images%20(Mile%20High)/responsive/${base}-${width}.webp`
+}
 ---
 
-<StandardPageChrome
-  title="Boulder, CO Gutter Services | Mile High Gutter"
-  description="Mile High Gutter serves Boulder, Colorado with gutter installation, repair, cleaning, guards, and drainage work built for Front Range weather."
-  navDdPrefix="locations-boulder"
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonical="https://www.milehighgutter.com/locations/boulder-co/"
+  theme={settings.theme}
+  forms={{ submitPath: asStr(settings.forms?.submitPath) }}
+  lcpImageSrc={heroBgUrl}
+  homeRevealAnimations
 >
+  <header class="header">
+    <div class="offer-bar">
+      <div class="offer-bar-inner">
+        <p class="offer-message">
+          <OfferBarMessage offerBar={offerBar} />
+        </p>
+      </div>
+    </div>
+
+    <div class="header-nav">
+      <div class="header-inner">
+        <a href="/" class="logo" aria-label={logoAriaLabel}>
+          {useDenverHorizontalLogos ? (
+            <img
+              src={logoBlackHeaderUrl}
+              srcset={logoBlackSrcSet}
+              sizes={logoHeaderSizes}
+              alt={companyName}
+              class="logo-img"
+              width="1000"
+              height="242"
+              fetchpriority="high"
+              decoding="async"
+            />
+          ) : (
+            <img src={logoBlackUrl} alt={companyName} class="logo-img" width="1000" height="242" fetchpriority="high" decoding="async" />
+          )}
+        </a>
+        <HeaderMobileActions phoneTel={tel} phoneDisplay={phoneDisplay} />
+        <nav class="nav">
+          {navItems?.map((item, i) => {
+            const label = asStr(item.label)
+            const href = asStr(item.href)
+            const dropdown = item.dropdown
+            if (Array.isArray(dropdown) && dropdown.length > 0) {
+              const ddId = `nav-dd-${i}`
+              return (
+                <div class="nav-dropdown" data-nav-dropdown>
+                  {item.parentHref ? (
+                    <span class="nav-dropdown-head">
+                      <a href={item.parentHref} class="nav-dropdown-link">{label}</a>
+                      <button
+                        type="button"
+                        class="nav-dropdown-toggle nav-dropdown-toggle-icon"
+                        aria-expanded="false"
+                        aria-haspopup="true"
+                        aria-controls={ddId}
+                        id={`${ddId}-btn`}
+                        aria-label={`${label} menu`}
+                      >
+                        <span class="nav-dropdown-chevron" aria-hidden="true"></span>
+                      </button>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      class="nav-dropdown-toggle"
+                      aria-expanded="false"
+                      aria-haspopup="true"
+                      aria-controls={ddId}
+                      id={`${ddId}-btn`}
+                    >
+                      {label}
+                      <span class="nav-dropdown-chevron" aria-hidden="true"></span>
+                    </button>
+                  )}
+                  <ul class="nav-dropdown-menu" id={ddId} role="menu">
+                    {dropdown.map((link) => (
+                      <li role="none">
+                        <a href={asStr(link.href)} role="menuitem">
+                          {asStr(link.label)}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            }
+            return <a href={href}>{label}</a>
+          })}
+          <a href={telLink} class="btn btn-primary btn-lg">{callLabelNav}</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <div id="header-nav-spacer" class="header-nav-spacer" aria-hidden="true"></div>
+
   <main>
-    <section class="hero hero-split blog-post-hero">
-      <div class="hero-bg" style={heroBgStyle}></div>
+    <section class="hero hero-split lp-hero home-hero">
+      <div class="hero-bg">
+        <img src={responsiveSrc(heroBgSrc, 1200)} srcset={responsiveSet(heroBgSrc)} sizes="100vw" alt="" class="hero-bg-image" width="1500" height="1000" fetchpriority="high" loading="eager" decoding="async" />
+      </div>
       <div class="container hero-split-inner">
         <div class="hero-copy">
-          <div class="hero-eyebrow">Boulder, Colorado</div>
-          <h1>Gutter Services in Boulder, CO</h1>
-          <p class="hero-lead">
-            Boulder homes deal with foothill weather, mature trees, and fast-moving storms. Mile High Gutter helps homeowners and businesses across Boulder keep water moving away from the roof, walls, and foundation.
+          <div class="hero-eyebrow">Top Choice for Seamless Gutters & Roofing in Boulder</div>
+          <h1>Best Roofing & Gutter Company in Boulder</h1>
+          <p class="hero-typed" aria-live="polite">
+            <span id="hero-typed-text"></span><span class="hero-caret" aria-hidden="true">|</span>
           </p>
+          <LpHeroLead servicesLabel="Complete gutter and roofing services" areaLabel="Boulder Area" />
           <div class="hero-actions">
-            <a href={telHref} class="btn btn-primary btn-lg cta1-primary-call">Call {phoneDisplay}</a>
-            <a href="#contact" class="btn btn-outline btn-lg">Book a Consultation</a>
+            <a href={telLink} class="btn btn-primary btn-lg cta1-primary-call">{callLabelHero}</a>
+          </div>
+        </div>
+        <form
+          class="hero-form"
+          data-lead-form="hero"
+          action={universalFormAction}
+          method={universalFormMethod}
+          aria-label={universalFormAriaLabel}
+        >
+          <div class="hero-form-heading">
+            <div class="hero-form-kicker">{universalFormKicker}</div>
+            <p class="hero-form-title">{universalFormHeading}</p>
+          </div>
+          <div class="hero-form-grid">
+            <div class="hero-form-field">
+              <label for="hero-first-name">
+                First Name{' '}
+                <span class="required-mark" aria-hidden="true">{universalRequiredIndicator}</span>
+              </label>
+              <input id="hero-first-name" name="firstName" type="text" required autocomplete="given-name" />
+            </div>
+            <div class="hero-form-field">
+              <label for="hero-last-name">
+                Last Name{' '}
+                <span class="required-mark" aria-hidden="true">{universalRequiredIndicator}</span>
+              </label>
+              <input id="hero-last-name" name="lastName" type="text" required autocomplete="family-name" />
+            </div>
+            <div class="hero-form-field">
+              <label for="hero-email">
+                {asStr(universalFormFields?.emailLabel)}{' '}
+                <span class="required-mark" aria-hidden="true">{universalRequiredIndicator}</span>
+              </label>
+              <input id="hero-email" name="email" type="email" required autocomplete="email" />
+            </div>
+            <div class="hero-form-field">
+              <label for="hero-phone">
+                {asStr(universalFormFields?.phoneLabel)}{' '}
+                <span class="required-mark" aria-hidden="true">{universalRequiredIndicator}</span>
+              </label>
+              <input
+                id="hero-phone"
+                name="phone"
+                type="tel"
+                required
+                autocomplete="tel"
+                maxlength="12"
+                inputmode="numeric"
+                pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                title="10-digit phone, e.g. 720-555-0100"
+              />
+            </div>
+            <div class="hero-form-field hero-form-field-full">
+              <label for="hero-address">Address</label>
+              <input
+                id="hero-address"
+                name="address"
+                type="text"
+                autocomplete="street-address"
+                spellcheck="false"
+              />
+            </div>
+            <div class="hero-form-field hero-form-field-full">
+              <label for="hero-message">
+                {asStr(universalFormFields?.projectDetailsLabel)}
+              </label>
+              <textarea id="hero-message" name="message" rows="2"></textarea>
+            </div>
+          </div>
+          <LeadFormSmsConsent idPrefix="hero" variant="hero" />
+          <div class="lead-form-honeypot-wrap" aria-hidden="true">
+            <label for="hero-website">Leave blank</label>
+            <input type="text" id="hero-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <p class="lead-form-status" data-lead-form-status role="status" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primary btn-lg">{universalSubmitLabel}</button>
+        </form>
+      </div>
+      <section class="brands-marquee" aria-label={asStr(brandsMarquee?.ariaLabel)}>
+        <div class="brands-track">
+          <div class="brands-inner">
+            {[0, 1, 2].map((idx) => (
+              <div class="brands-group" aria-hidden={idx > 0 ? 'true' : undefined}>
+                {asStrArray(brandsMarquee?.brands).map((b) => (
+                  <span class="brand-pill">{b}</span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <FinancingBanner />
+
+    <section id="reviews" class="section google-reviews">
+      <div class="container">
+        <h2 class="section-title reviews-title">{asStr(reviews?.headline)}</h2>
+        <div class="reviews-summary">
+          <div class="reviews-summary-left">
+            <p class="reviews-summary-brand">
+              <img
+                src="/Media%20(MHG)/Reviews%20(MHG)/responsive/google-icon-44.webp"
+                alt={asStr(reviewsSummary?.brandLabel)}
+                class="google-logo"
+                width="44"
+                height="44"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>{asStr(reviewsSummary?.brandLabel)}</span>
+            </p>
+            <p class="reviews-summary-rating">
+              <strong>{reviewRating}</strong>
+              <img
+                src="/Media%20(MHG)/Reviews%20(MHG)/responsive/stars-236.webp"
+                alt={asStr(reviewsSummary?.starsImageAlt)}
+                class="review-stars review-stars-inline"
+                width="236"
+                height="59"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>{reviewCountDisplay}</span>
+            </p>
+          </div>
+          <a href={reviewsCtaHref} class="btn btn-primary reviews-summary-cta">
+            {asStr(reviewsSummary?.ctaText)}
+          </a>
+        </div>
+        <div class="testimonials-grid">
+          {reviews?.testimonials?.map((t) => (
+            <blockquote class="testimonial">
+              <div class="review-brand review-brand-top">
+                <img src={reviewAvatarSrc(t.author, t.avatarSrc)} alt={asStr(t.author)} class="review-avatar" width="84" height="84" loading="lazy" decoding="async" />
+                <div class="review-meta">
+                  <strong>{asStr(t.author)}</strong>
+                  <span class="review-time">{asStr(t.timeAgo)}</span>
+                </div>
+              </div>
+              <img
+                src="/Media%20(MHG)/Reviews%20(MHG)/responsive/stars-236.webp"
+                alt={asStr(reviewsSummary?.starsImageAlt)}
+                class="review-stars"
+                width="236"
+                height="59"
+                loading="lazy"
+                decoding="async"
+              />
+              <p>&quot;{asStr(t.quote)}&quot;</p>
+              <div class="review-posted-on">
+                <img
+                  src="/Media%20(MHG)/Reviews%20(MHG)/responsive/google-icon-44.webp"
+                  alt={asStr(reviewsSummary?.brandLabel)}
+                  class="google-logo"
+                  width="44"
+                  height="44"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span>{asStr(reviews?.postedOnLabel)}</span>
+              </div>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="image-scroller" aria-label={asStr(projects?.sectionAriaLabel)}>
+      <div class="container projects-head">
+        <h2 class="section-title">{asStr(projects?.headline)}</h2>
+      </div>
+      <div class="projects-carousel" id="projects-carousel">
+        {projects?.slides?.map((slide) => {
+          const loc = asStr(slide.location)
+          const label = `${asStr(slide.imageAlt)} — ${loc}`
+          const imgSrc = asStr(slide.imageSrc)
+          const base = imgSrc.split('/').pop()?.replace('.webp', '')
+          const srcset = responsiveSet(imgSrc)
+          const src = base && srcset ? `/Media%20(MHG)/Images%20(Mile%20High)/responsive/${base}-800.webp` : mediaUrl(imgSrc)
+          return (
+            <article class="project-slide" data-location={loc} aria-label={label}>
+              <img src={src} srcset={srcset} sizes="(max-width: 1200px) 92vw, (max-width: 1600px) 377px, 760px" alt={asStr(slide.imageAlt)} width="800" height="560" loading="lazy" decoding="async" />
+              <div class="project-meta">
+                <span class="project-pin" aria-hidden="true">📍</span>{' '}
+                <span class="project-location-label">{loc}</span>
+              </div>
+            </article>
+          )
+        })}
+      </div>
+      <div class="projects-controls projects-controls-bottom" aria-label={asStr(projects?.controlsAriaLabel)}>
+        <button type="button" class="project-nav" id="projects-prev" aria-label={asStr(projects?.prevAriaLabel)}>
+          {asStr(projects?.prevLabel)}
+        </button>
+        <button type="button" class="project-nav" id="projects-next" aria-label={asStr(projects?.nextAriaLabel)}>
+          {asStr(projects?.nextLabel)}
+        </button>
+      </div>
+    </section>
+
+    <section class="section why-simple">
+      <div class="container why-choose-layout">
+        <div class="why-choose-image-wrap">
+          {(() => {
+            const whyImgSrc = asStr(whyChoose?.imageSrc)
+            const base = whyImgSrc.split('/').pop()?.replace('.webp', '')
+            const srcset = responsiveSet(whyImgSrc)
+            const src = base && srcset ? `/Media%20(MHG)/Images%20(Mile%20High)/responsive/${base}-800.webp` : mediaUrl(whyImgSrc)
+            return (
+          <img
+            src={src}
+            srcset={srcset}
+            sizes="(max-width: 900px) 100vw, 420px"
+            alt={asStr(whyChoose?.imageAlt)}
+            class="why-choose-image"
+            width="800"
+            height="923"
+            loading="lazy"
+            decoding="async"
+          />
+            )
+          })()}
+          <div class="why-choose-stamp">
+            <strong>{homesCountDisplay}</strong>
+            {asStr(whyStamp?.line2) ? <span>{asStr(whyStamp?.line2)}</span> : null}
+            {asStr(whyStamp?.line3) ? <span>{asStr(whyStamp?.line3)}</span> : null}
+          </div>
+        </div>
+        <div class="why-choose-content">
+          <div class="why-eyebrow">{asStr(whyChoose?.eyebrow)}</div>
+          <h2 class="section-title section-title-secondary">{asStr(whyChoose?.headline)}</h2>
+          <p class="section-lead">{asStr(whyChoose?.lead)}</p>
+          <ul class="why-choose-list">
+            {whyChoose?.bullets?.map((b) => (
+              <li>
+                <strong>{asStr(b.title)}</strong>{' '}
+                <Fragment set:html={sanitizeCmsHtml(asStr(b.text))} />
+              </li>
+            ))}
+          </ul>
+          <p class="why-choose-note">{asStr(whyChoose?.note)}</p>
+          <div class="why-choose-actions">
+            <a href={telLink} class="btn btn-primary btn-lg">{whyCallLabel}</a>
+            <a href={asStr(whyCtas?.estimateHref)} class="btn btn-outline btn-lg request-estimate">
+              Book a Consultation
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section id="services" class="section services" style={servicesBgStyle}>
       <div class="container">
-        <article class="city-service-body" style="margin: 0 auto;">
-          <h2 class="section-title">A local crew for Boulder properties</h2>
-          <p>
-            From older homes near downtown to neighborhoods in North Boulder, Gunbarrel, Table Mesa, and South Boulder, drainage needs change from one property to the next. We look at the roofline, the pitch, and where water actually lands before we recommend a cleaning, a repair, or a new system.
-          </p>
-          <p>
-            Our crews regularly work along US 36, Broadway, Baseline Road, Arapahoe Avenue, and Foothills Parkway, so we can reach homes throughout Boulder and nearby communities such as Lafayette and Broomfield.
-          </p>
+        <h2 class="section-title">{asStr(services?.headline)}</h2>
+        <div class="services-grid">
+          {services?.items?.map((svc) => (
+            <article class="service-card">
+              <a href={serviceHref(svc)} class="service-image-wrap" style="display:block; color:inherit; text-decoration:none;">
+                <span class="service-number">{asStr(svc.number)}</span>
+                <h3 class="service-title">{asStr(svc.title)}</h3>
+                <p class="service-desc">{asStr(svc.description)}</p>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
 
-          <h2 class="section-title">Services we provide in Boulder</h2>
-          <p>Residential and commercial gutter work in Boulder includes:</p>
-          <ul>
-            <li><a href="/products-services/gutter-installation-denver-co/">Gutter installation</a> and <a href="/products-services/seamless-gutter-denver-co/">seamless gutters</a> sized for the roof</li>
-            <li><a href="/products-services/gutter-repair-denver-co/">Gutter repair</a> and <a href="/products-services/gutter-replacement-denver-co/">replacement</a> when sections are worn out or storm damaged</li>
-            <li><a href="/products-services/gutter-cleaning-denver-co/">Gutter cleaning</a> to clear leaves, pine needles, and seed pods before the next storm</li>
-            <li><a href="/products-services/denver-gutter-guards-co/">Gutter guards</a> for homes under mature trees</li>
-            <li><a href="/products-services/gutter-downspouts-denver-co/">Downspouts</a> and <a href="/products-services/french-drain-denver-co/">French drains</a> that move water away from the foundation</li>
-            <li><a href="/products-services/denver-fascia-soffit-repair-co/">Fascia and soffit repair</a> where moisture has already done damage</li>
+    <section class="section about about-video">
+      <div class="container about-grid">
+        <div class="about-content">
+          <div class="about-eyebrow">{asStr(about?.eyebrow)}</div>
+          <h2 class="section-title">{asStr(about?.headline)}</h2>
+          <p class="about-lead">{asStr(about?.lead)}</p>
+          <ul class="about-list">
+            {asStrArray(about?.bullets).map((line) => {
+              const colon = line.indexOf(':')
+              if (colon > 0 && colon < 40) {
+                return (
+                  <li>
+                    <strong>{line.slice(0, colon + 1)}</strong>
+                    {line.slice(colon + 1)}
+                  </li>
+                )
+              }
+              return <li>{line}</li>
+            })}
           </ul>
-          <p>
-            We also handle roof repair and roof replacement when the roof is part of the water problem. If you want the longer Boulder service write-up, see our <a href="/gutters-boulder-co/">gutters in Boulder</a> page.
-          </p>
-
-          <h2 class="section-title">What Boulder weather does to gutters</h2>
-          <p>
-            Spring rain, summer thunderstorms, winter snow, and leaf drop from cottonwoods and pines all land in the same system. Afternoon storms can fill a neglected gutter in minutes. Snow that melts during the day and refreezes at night adds weight along the roof edge. Wind off the foothills can loosen hangers that were already tired.
-          </p>
-          <p>Problems we see often in Boulder include:</p>
-          <ul>
-            <li>Gutters overflowing because debris has built up through the season</li>
-            <li>Loose or sagging sections after high wind</li>
-            <li>Ice along the roof edge and inside the gutter</li>
-            <li>Downspouts that dump water too close to the house</li>
-            <li>Leaks at joints on older systems</li>
-          </ul>
-          <p>
-            Getting the size, slope, and discharge right now is usually less expensive than repairing fascia, siding, or a wet basement later.
-          </p>
-
-          <h2 class="section-title">Schedule a visit in Boulder</h2>
-          <p>
-            Tell us what you are seeing and we will set a time to look at the property. You get a clear recommendation, straightforward pricing, and a plan that fits the house. Financing is available on qualifying projects, and lifetime warranty options are available on eligible work.
-          </p>
-          <div class="why-choose-actions" style="margin: 0 0 2rem;">
-            <a href={telHref} class="btn btn-primary btn-lg">Call {phoneDisplay}</a>
-            <a href="#contact" class="btn btn-outline btn-lg">Book a Consultation</a>
+          <div class="about-video-actions">
+            <a href={telLink} class="btn btn-primary btn-lg">{aboutCallLabel}</a>
+            <a href={asStr(about?.ctas?.estimateHref)} class="btn btn-outline btn-lg request-estimate">
+              Book a Consultation
+            </a>
           </div>
-
-          <div class="map-wrap">
-            <iframe
-              src={mapEmbedUrl}
-              width="600"
-              height="400"
-              style="border:0;"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              title="Boulder, Colorado service area map"
-            ></iframe>
+        </div>
+        <div class="about-visual">
+          <div class="media-card media-video">
+            {aboutVideoPosterOnly ? (
+              <img
+                src={responsiveSrc(aboutVideo?.posterSrc, 800)}
+                alt=""
+                width="800"
+                height="450"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <video controls playsinline preload="metadata" poster={responsiveSrc(aboutVideo?.posterSrc, 480)} width="800" height="450">
+                <source src={mediaUrl(asStr(aboutVideo?.sourceSrc).replace(/^\/+/, ''))} type={asStr(aboutVideo?.sourceType)} />
+              </video>
+            )}
           </div>
-        </article>
+          <div class="about-badges" aria-label={asStr(about?.badgesAriaLabel)}>
+            {Array.isArray(about?.badges)
+              ? about.badges.map((b) => {
+                  const src = mediaUrl(asStr(b?.imageSrc).replace(/^\/+/, ''))
+                  const alt = asStr(b?.alt)
+                  return (
+                    <div class="about-badge">
+                      {src ? <img src={src} alt={alt} loading="lazy" decoding="async" /> : null}
+                    </div>
+                  )
+                })
+              : null}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section unique-points" style={uniquePointsBgStyle}>
+      <div class="container">
+        <div class="why-eyebrow">{asStr(uniquePoints?.eyebrow)}</div>
+        <h2 class="section-title section-title-secondary">{asStr(uniquePoints?.headline)}</h2>
+        <div class="unique-grid">
+          {uniquePoints?.items?.map((pt) => (
+            <article class="result-item">
+              <span class="result-value">
+                <span class="result-icon" aria-hidden="true">
+                  <UniquePointIcon iconId={asStr(pt.iconId)} />
+                </span>
+                {asStr(pt.title)}
+              </span>
+              <p>{asStr(pt.description)}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-thin" aria-label={asStr(statsBar?.ariaLabel)}>
+      <div class="container stats-thin-grid">
+        {statsBar?.items?.map((row) => (
+          <div>
+            <strong>{statLookup(statsValues, row.valueKey)}</strong>
+            <span>{asStr(row.label)}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section contact-banner-split">
+      <div class="container contact-banner-grid">
+        <div class="contact-banner-copy">
+          <h2 class="section-title">{asStr(contactBanner?.headline)}</h2>
+          {asStr(contactBanner?.paragraph1) ? (
+            <p class="section-lead">{asStr(contactBanner?.paragraph1)}</p>
+          ) : null}
+          {asStr(contactBanner?.paragraph2) ? (
+            <p class="section-lead">{asStr(contactBanner?.paragraph2)}</p>
+          ) : null}
+          <div class="contact-banner-actions">
+            <a href={telLink} class="contact-banner-phone">
+              <img
+                src="/icons/phone-white.png"
+                alt=""
+                aria-hidden="true"
+                width="44"
+                height="44"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="contact-banner-phone-number">{phoneDisplay}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <ServiceAreaBlock
+      id="service-area"
+      eyebrow={asStr(serviceArea?.eyebrow)}
+      headline={asStr(serviceArea?.headline)}
+      introHtml={boulderAreaIntroHtml}
+      mapEmbedUrl={mapEmbedUrl}
+      mapTitle="Mile High Gutter and Roofing in Boulder map"
+      citiesLabel={asStr(serviceArea?.citiesLabel)}
+      cities={boulderAreaCities}
+    />
+
+    <section id="team" class="section our-team">
+      <div class="container">
+        <h2 class="section-title">{asStr(team?.headline)}</h2>
+        <div class="team-grid">
+          {team?.members?.map((m) => {
+            const imgSrc = asStr(m.imageSrc)
+            const base = imgSrc.split('/').pop()?.replace('.webp', '')
+            const srcset = responsiveSet(imgSrc)
+            const src = base && srcset ? `/Media%20(MHG)/Images%20(Mile%20High)/responsive/${base}-800.webp` : mediaUrl(imgSrc)
+            return (
+            <article class="team-card">
+              <img src={src} srcset={srcset} sizes="(max-width: 900px) 100vw, 362px" alt={asStr(m.imageAlt)} width="720" height="900" loading="lazy" decoding="async" />
+              <h3>{asStr(m.name)}</h3>
+              <p>{asStr(m.bio)}</p>
+            </article>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section faq-section" aria-labelledby={asStr(faq?.headingId)}>
+      <div class="container">
+        <div class="faq-panel">
+          <h2 class="section-title section-title-secondary" id={asStr(faq?.headingId)}>
+            {asStr(faq?.headline)}
+          </h2>
+          <div class="faq-list" data-faq-accordion>
+            {faq?.items?.map((item, idx) => {
+              const n = idx + 1
+              const btnId = `faq-btn-${n}`
+              const panelId = `faq-panel-${n}`
+              return (
+                <div class="faq-item">
+                  <button
+                    type="button"
+                    class="faq-summary"
+                    id={btnId}
+                    aria-expanded="false"
+                    aria-controls={panelId}
+                  >
+                    <span class="faq-question">{asStr(item.question)}</span>
+                    <span class="faq-chevron" aria-hidden="true"></span>
+                  </button>
+                  <div
+                    class="faq-answer-outer"
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={btnId}
+                    aria-hidden="true"
+                  >
+                    <div class="faq-answer" set:html={sanitizeCmsHtml(asStr(item.answerHtml))} />
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
       </div>
     </section>
   </main>
-</StandardPageChrome>
+
+  <footer class="footer">
+    <section id="contact" class="section contact footer-estimate" aria-labelledby="footer-estimate-heading">
+      <div class="container">
+        <div class="contact-wrapper">
+          <div class="contact-info">
+            <p class="section-title" id="footer-estimate-heading">{asStr(footerEstimate?.headline)}</p>
+            <p>{asStr(footerEstimate?.intro)}</p>
+            <FooterContactInfo
+              variant="estimate"
+              phoneTel={tel}
+              phoneDisplay={phoneDisplay}
+              email={email}
+              address={address}
+              addressHref={addressHref}
+            />
+          </div>
+          <form
+            class="contact-form"
+            data-lead-form="footer"
+            action={universalFormAction}
+            method={universalFormMethod}
+          >
+            <div class="contact-form-grid">
+              <div class="contact-form-field">
+                <label for="contact-first-name">
+                  First Name{' '}
+                  <span class="required-mark" aria-hidden="true">{universalRequiredIndicator}</span>
+                </label>
+                <input type="text" id="contact-first-name" name="firstName" required autocomplete="given-name" />
+              </div>
+              <div class="contact-form-field">
+                <label for="contact-last-name">
+                  Last Name{' '}
+                  <span class="required-mark" aria-hidden="true">{universalRequiredIndicator}</span>
+                </label>
+                <input type="text" id="contact-last-name" name="lastName" required autocomplete="family-name" />
+              </div>
+              <div class="contact-form-field">
+                <label for="contact-email">
+                  {asStr(universalFormFields?.emailLabel)}{' '}
+                  <span class="required-mark" aria-hidden="true">{universalRequiredIndicator}</span>
+                </label>
+                <input type="email" id="contact-email" name="email" required autocomplete="email" />
+              </div>
+              <div class="contact-form-field">
+                <label for="contact-phone">
+                  {asStr(universalFormFields?.phoneLabel)}{' '}
+                  <span class="required-mark" aria-hidden="true">{universalRequiredIndicator}</span>
+                </label>
+                <input
+                  type="tel"
+                  id="contact-phone"
+                  name="phone"
+                  required
+                  autocomplete="tel"
+                  maxlength="12"
+                  inputmode="numeric"
+                  pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                  title="10-digit phone, e.g. 720-555-0100"
+                />
+              </div>
+              <div class="contact-form-field contact-form-field-full">
+                <label for="contact-address">Address</label>
+                <input
+                  type="text"
+                  id="contact-address"
+                  name="address"
+                  autocomplete="street-address"
+                  spellcheck="false"
+                />
+              </div>
+              <div class="contact-form-field contact-form-field-full">
+                <label for="contact-message">{asStr(universalFormFields?.projectDetailsLabel)}</label>
+                <textarea id="contact-message" name="message" rows="4"></textarea>
+              </div>
+            </div>
+            <LeadFormSmsConsent idPrefix="footer" variant="contact" />
+            <div class="lead-form-honeypot-wrap" aria-hidden="true">
+              <label for="contact-website">Leave blank</label>
+              <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <p class="lead-form-status" data-lead-form-status role="status" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary btn-lg">{universalSubmitLabel}</button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand-block footer-col">
+          {useDenverHorizontalLogos ? (
+            <img
+              src={logoWhiteUrl}
+              srcset={logoWhiteSrcSet}
+              sizes={logoFooterSizes}
+              alt={companyName}
+              class="footer-logo"
+              width="1000"
+              height="242"
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <img src={logoWhiteUrl} alt={companyName} class="footer-logo" width="1000" height="242" loading="lazy" decoding="async" />
+          )}
+          <p class="footer-address">{descriptionShort}</p>
+          <div class="footer-social" aria-label={asStr(footerBrand?.socialAriaLabel)}>
+            {footerBrand?.socialLinks?.map((s) => (
+              <a href={asStr(s.platform).toLowerCase().includes('google') || asStr(s.href).includes('maps') ? addressHref : asStr(s.href)} aria-label={asStr(s.ariaLabel).replace(/\s+Denver\b/g, '')}>
+                <FooterSocialIcon platform={asStr(s.platform)} />
+              </a>
+            ))}
+          </div>
+        </div>
+        {footerColumns?.map((col) => (
+          <div class="footer-col">
+            <p class="footer-heading">{asStr(col.heading)}</p>
+            {col.links?.length ? (
+              <nav class="footer-links" aria-label={asStr(col.ariaLabel)}>
+                {col.links.map((link) => (
+                  <a href={asStr(link.href)}>{asStr(link.label)}</a>
+                ))}
+              </nav>
+            ) : null}
+            {isContactFooterColumnHeading(col.heading) ? (
+              <FooterContactInfo
+                variant="footer-column"
+                phoneTel={tel}
+                phoneDisplay={phoneDisplay}
+                email={email}
+                address={address}
+                addressHref={addressHref}
+              />
+            ) : null}
+            {col.hoursHeading ? (
+              <p class="footer-heading footer-hours-heading">{asStr(col.hoursHeading)}</p>
+            ) : null}
+            {col.hoursText ? <FooterHoursRow hoursText={col.hoursText} /> : null}
+          </div>
+        ))}
+      </div>
+    </div>
+  </footer>
+
+  <FooterSupportBar
+    footerSupport={footerSupport}
+    copyrightHref={copyrightHref}
+    companyName={companyName}
+    copyrightInnerHtml={copyrightInnerHtml}
+  />
+  <script
+    type="application/json"
+    id="homepage-typed-phrases"
+    data-fallback-phrase={asStr(hero?.typedFallbackPhrase)}
+    set:html={JSON.stringify(typedPhrases)}
+  />
+</BaseLayout>
