@@ -344,7 +344,7 @@
       "statusCode": 301
     },
     {
-      "source": "/:path((?!api/)(?!lp/free-gutter-inspection(?:/|$))(?!.*\\.).*[^/])",
+      "source": "/:path((?!api/)(?!lp/free-gutter-inspection(?:/|$))(?!lp/free-shingle-upgrade(?:/|$))(?!lp/50-off-gutter-guards(?:/|$))(?!lp/pay-in-2028(?:/|$))(?!.*\\.).*[^/])",
       "destination": "/:path/",
       "permanent": true
     }
@@ -368,7 +368,16 @@
     },
     { "source": "/lp/pay-in-2028", "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/pay-in-2028/" },
     { "source": "/lp/pay-in-2028/", "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/pay-in-2028/" },
-    { "source": "/lp/pay-in-2028/:path*", "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/pay-in-2028/:path*" }
+    { "source": "/lp/pay-in-2028/:path*", "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/pay-in-2028/:path*" },
+    { "source": "/lp/pay-in-2028/:path*/", "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/pay-in-2028/:path*/" },
+    { "source": "/lp/50-off-gutter-guards", "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/50-off-gutter-guards/" },
+    { "source": "/lp/50-off-gutter-guards/", "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/50-off-gutter-guards/" },
+    { "source": "/lp/50-off-gutter-guards/:path*", "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/50-off-gutter-guards/:path*" },
+    { "source": "/lp/50-off-gutter-guards/:path*/", "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/50-off-gutter-guards/:path*/" },
+    { "source": "/lp/free-shingle-upgrade", "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/free-shingle-upgrade/" },
+    { "source": "/lp/free-shingle-upgrade/", "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/free-shingle-upgrade/" },
+    { "source": "/lp/free-shingle-upgrade/:path*", "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/free-shingle-upgrade/:path*" },
+    { "source": "/lp/free-shingle-upgrade/:path*/", "destination": "https://bluebird-mile-high-gutter.vercel.app/lp/free-shingle-upgrade/:path*/" }
   ],
   "functions": {
     "api/lead.js": {
