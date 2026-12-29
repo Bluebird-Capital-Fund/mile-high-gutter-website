@@ -3,6 +3,7 @@ import { lpGutterInstallationReviews } from '../lib/lp-gutter-installation-revie
 import { lpGutterRepairReviews } from '../lib/lp-gutter-repair-reviews.js'
 import { CANONICAL_REVIEW_RATING_DISPLAY, reviewCountDisplay } from '../lib/review-count.js'
 import { asStr, mediaUrl } from '../lib/sanity-strings.js'
+import { normalizeReviewBusinessName } from '../lib/review-business-name.js'
 
 const { settings = {}, homePage = {}, headline = 'See Why So Many Homeowners Choose Us', limit = 8 } = Astro.props
 const reviews = settings?.reviews ?? homePage?.reviews ?? {}
@@ -23,9 +24,16 @@ function plainText(value) {
 function trimQuote(value, max = 180) {
   const plain = plainText(value)
   if (plain.length <= max) return plain
-  const cut = plain.slice(0, max)
+  const fullName = 'Mile High Gutter & Roofing'
+  let end = max
+  let nameAt = plain.indexOf(fullName)
+  while (nameAt !== -1) {
+    if (nameAt < end && nameAt + fullName.length > end) end = nameAt + fullName.length
+    nameAt = plain.indexOf(fullName, nameAt + 1)
+  }
+  const cut = plain.slice(0, end)
   const space = cut.lastIndexOf(' ')
-  const base = (space > 110 ? cut.slice(0, space) : cut).replace(/[.,;:\s]+$/, '')
+  const base = (end === max && space > 110 ? cut.slice(0, space) : cut).replace(/[.,;:\s]+$/, '')
   return `${base}...`
 }
 
@@ -42,14 +50,14 @@ const fromCms = (Array.isArray(reviews?.testimonials) ? reviews.testimonials : [
   author: asStr(item?.author),
   timeAgo: asStr(item?.timeAgo) || postedOn,
   avatarSrc: asStr(item?.avatarSrc),
-  quote: trimQuote(item?.quote || item?.quoteHtml),
+  quote: trimQuote(normalizeReviewBusinessName(item?.quote || item?.quoteHtml)),
 }))
 
 const fromLp = [...lpGutterRepairReviews, ...lpGutterInstallationReviews].map((item) => ({
   author: asStr(item?.author),
   timeAgo: asStr(item?.timeAgo) || postedOn,
   avatarSrc: asStr(item?.avatarSrc),
-  quote: trimQuote(item?.quoteHtml),
+  quote: trimQuote(normalizeReviewBusinessName(item?.quoteHtml)),
 }))
 
 const seen = new Set()

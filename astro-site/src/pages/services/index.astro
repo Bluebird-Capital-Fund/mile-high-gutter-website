@@ -12,6 +12,7 @@ import { GROQ_HOME_PAGE, sanity } from '../../lib/sanity.js'
 import { getSiteSettings, mergeHeaderFromSettings } from '../../lib/site-settings.js'
 import { heroBackgroundFor } from '../../lib/hero-backgrounds.js'
 import { asStr, applyTemplate, mediaUrl } from '../../lib/sanity-strings.js'
+import { withNormalizedReviewNames } from '../../lib/review-business-name.js'
 import HeaderMobileActions from '../../components/HeaderMobileActions.astro'
 import Breadcrumbs from '../../components/Breadcrumbs.astro'
 import FinancingBanner from '../../components/FinancingBanner.astro'
@@ -78,7 +79,7 @@ const heroBgSrc = heroBackgroundFor('services')
 const heroBgStyle = heroBgSrc
   ? `background-image: linear-gradient(135deg, rgba(56, 69, 85, 0.88) 0%, rgba(56, 69, 85, 0.84) 50%, rgba(56, 69, 85, 0.88) 100%), url("${mediaUrl(heroBgSrc)}"); background-size: cover; background-position: center; background-repeat: no-repeat;`
   : undefined
-const reviewsToRender = settings?.reviews ?? homePage?.reviews ?? {}
+const reviewsToRender = withNormalizedReviewNames(settings?.reviews ?? homePage?.reviews ?? {})
 const mapEmbedUrl = asStr(settings?.mapEmbedUrl)
 const mapIframeTitle =
   applyTemplate(asStr(serviceArea?.mapIframeTitleTemplate), { companyName }) || `${companyName} service area map`

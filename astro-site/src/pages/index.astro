@@ -23,6 +23,7 @@ import {
 import { assertSanityHomepage } from '../lib/assert-sanity-homepage.js'
 import { sanitizeCmsHtml } from '../lib/sanitize-cms-html.js'
 import { reviewCountDisplay as canonicalReviewCountDisplay } from '../lib/review-count.js'
+import { withNormalizedReviewNames } from '../lib/review-business-name.js'
 import ServiceAreaBlock from '../components/ServiceAreaBlock.astro'
 import { SERVICE_AREA_INTRO_HOME_HTML } from '../lib/service-area-cities.js'
 import HeaderMobileActions from '../components/HeaderMobileActions.astro'
@@ -214,10 +215,10 @@ const contactBanner = {
     'Call Mile High Gutter or fill out the form to discuss your gutter and drainage needs. Our team will help you understand your options and recommend the right solution for your property.',
   paragraph2: '',
 }
-const reviews = {
+const reviews = withNormalizedReviewNames({
   ...(settings?.reviews ?? hp.reviews),
   headline: 'Our Denver Gutter Company Reviews',
-}
+})
 const reviewsSummary = reviews?.summary
 const reviewValues = reviews?.reviewValues
 const serviceArea = {

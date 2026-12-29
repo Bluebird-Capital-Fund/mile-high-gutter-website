@@ -54,7 +54,7 @@ export const lpGutterGuardsReviews = [
     timeAgo: '',
     avatarSrc: 'lp/gutter-guards/reviews/deseraee-willingham.png',
     quoteHtml:
-      'Mile High Gutter came out after the hailstorm last year and did a fantastic job on our <strong>gutter guards</strong>. Reasonably priced, excellent customer service. Installer was friendly and respectful of our home. Would recommend them to my family and friends.',
+      'Mile High Gutter & Roofing came out after the hailstorm last year and did a fantastic job on our <strong>gutter guards</strong>. Reasonably priced, excellent customer service. Installer was friendly and respectful of our home. Would recommend them to my family and friends.',
   },
   {
     author: 'iHub Mobile Phone Repair',

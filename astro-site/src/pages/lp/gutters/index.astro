@@ -12,6 +12,7 @@ import LpHeroLead from '../../../components/LpHeroLead.astro'
 import { googleBusinessProfileUrl, isContactFooterColumnHeading } from '../../../lib/footer-contact-heading.js'
 import { GROQ_HOME_PAGE, sanity } from '../../../lib/sanity.js'
 import { getSiteSettings, mergeHeaderFromSettings } from '../../../lib/site-settings.js'
+import { normalizeReviewBusinessName } from '../../../lib/review-business-name.js'
 import {
   asStr,
   asStrArray,
@@ -135,8 +136,8 @@ const reviews = {
     author: t.author,
     timeAgo: t.timeAgo,
     avatarSrc: t.avatarSrc,
-    quote: t.quoteHtml,
-    quoteHtml: t.quoteHtml,
+    quote: normalizeReviewBusinessName(t.quoteHtml),
+    quoteHtml: normalizeReviewBusinessName(t.quoteHtml),
   })),
 }
 const reviewsSummary = reviews?.summary
@@ -569,7 +570,7 @@ const universalFormIntro =
                         loading="lazy"
                         decoding="async"
                       />
-                      <p set:html={`&quot;${sanitizeCmsHtml(t.quoteHtml)}&quot;`} />
+                      <p set:html={`&quot;${sanitizeCmsHtml(normalizeReviewBusinessName(t.quoteHtml))}&quot;`} />
                       <div class="review-posted-on">
                         <img
                           src="/Media%20(MHG)/Reviews%20(MHG)/responsive/google-icon-44.webp"

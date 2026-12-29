@@ -12,6 +12,7 @@ import { GROQ_HOME_PAGE, sanity } from '../../lib/sanity.js'
 import { getSiteSettings, mergeHeaderFromSettings } from '../../lib/site-settings.js'
 import { asStr, applyTemplate, mediaUrl } from '../../lib/sanity-strings.js'
 import { sanitizeCmsHtml } from '../../lib/sanitize-cms-html.js'
+import { normalizeReviewTestimonials, normalizeReviewBusinessName } from '../../lib/review-business-name.js'
 import { lpGutterGuardsReviews } from '../../lib/lp-gutter-guards-reviews.js'
 import { lpGutterInstallationReviews } from '../../lib/lp-gutter-installation-reviews.js'
 import { lpGutterRepairReviews } from '../../lib/lp-gutter-repair-reviews.js'
@@ -63,7 +64,9 @@ const pageDescription =
 
 const reviewsData = settings?.reviews ?? reviewsPage?.reviews ?? homePage?.reviews ?? {}
 const reviewSummary = reviewsData?.summary ?? {}
-const existingTestimonials = Array.isArray(reviewsData?.testimonials) ? reviewsData.testimonials : []
+const existingTestimonials = normalizeReviewTestimonials(
+  Array.isArray(reviewsData?.testimonials) ? reviewsData.testimonials : [],
+)
 const seenAuthors = new Set(
   existingTestimonials.map((t) => asStr(t?.author).trim().toLowerCase()).filter(Boolean),
 )
@@ -73,8 +76,8 @@ function mapLpReview(t) {
     author: t.author,
     timeAgo: t.timeAgo,
     avatarSrc: t.avatarSrc,
-    quote: t.quoteHtml,
-    quoteHtml: t.quoteHtml,
+    quote: normalizeReviewBusinessName(t.quoteHtml),
+    quoteHtml: normalizeReviewBusinessName(t.quoteHtml),
   }
 }
 

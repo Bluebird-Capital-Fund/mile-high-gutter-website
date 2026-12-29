@@ -12,7 +12,7 @@ export const lpGuttersReviews = [
     timeAgo: '',
     avatarSrc: 'lp/gutters/reviews/april-j.png',
     quoteHtml:
-      'From the estimate to the finished work (<strong>gutter cleaning and replacement</strong> of two problem gutters) the whole team at Mile High were professional, friendly, extremely respectful, and very hard working - even though the day was cold and some of the gutters were iced over. Really pleased with their work and I\'m sure we\'ll call again.',
+      'From the estimate to the finished work (<strong>gutter cleaning and replacement</strong> of two problem gutters) the whole team at Mile High Gutter & Roofing were professional, friendly, extremely respectful, and very hard working - even though the day was cold and some of the gutters were iced over. Really pleased with their work and I\'m sure we\'ll call again.',
   },
   {
     author: 'Taggert Morrow',
@@ -26,7 +26,7 @@ export const lpGuttersReviews = [
     timeAgo: '',
     avatarSrc: 'lp/gutters/reviews/blair-durst.png',
     quoteHtml:
-      'Mile High Gutter came and <strong>repaired and re-routed our gutters</strong> - they are incredibly professional, did a great job, and were so nice to work with. We had them come out and do a follow up on what we thought needed a repair, and even though it was a gutter they didn\'t work on, they helped us with the issue. Cannot say enough good things about this business - don\'t hesitate to use them for your gutter needs!',
+      'Mile High Gutter & Roofing came and <strong>repaired and re-routed our gutters</strong> - they are incredibly professional, did a great job, and were so nice to work with. We had them come out and do a follow up on what we thought needed a repair, and even though it was a gutter they didn\'t work on, they helped us with the issue. Cannot say enough good things about this business - don\'t hesitate to use them for your gutter needs!',
   },
   {
     author: 'Scott Baker',
@@ -40,21 +40,21 @@ export const lpGuttersReviews = [
     timeAgo: '',
     avatarSrc: 'lp/gutters/reviews/judy-rome.png',
     quoteHtml:
-      'Mile High Gutter company recently installed <strong>new heated gutters</strong> at my home. The aluminum gutters appear to be good quality material, and look nice on my house. The installers seemed to be knowledgeable about the installation process, and completed the job in a timely manner. I recommend them for gutter services.',
+      'Mile High Gutter & Roofing company recently installed <strong>new heated gutters</strong> at my home. The aluminum gutters appear to be good quality material, and look nice on my house. The installers seemed to be knowledgeable about the installation process, and completed the job in a timely manner. I recommend them for gutter services.',
   },
   {
     author: 'Carrie Dittmer',
     timeAgo: '',
     avatarSrc: 'lp/gutters/reviews/carrie-dittmer.png',
     quoteHtml:
-      'Mile High Gutter did an amazing job on my house! They did a <strong>full replacement of soffits and gutters</strong>, and they even rerouted a downspout to make it more functional. I also had a challenge, since I had an old carport removed I had a huge hole, which they covered and now it looks amazing. I would highly recommend them!',
+      'Mile High Gutter & Roofing did an amazing job on my house! They did a <strong>full replacement of soffits and gutters</strong>, and they even rerouted a downspout to make it more functional. I also had a challenge, since I had an old carport removed I had a huge hole, which they covered and now it looks amazing. I would highly recommend them!',
   },
   {
     author: 'Steve Loftus',
     timeAgo: '',
     avatarSrc: 'lp/gutters/reviews/steve-loftus.png',
     quoteHtml:
-      'Juan and the crew from Mile High Gutter did a great job of repairing and painting our soffit boards and replacing our gutters. They are also very price competitive. If you are looking for <strong>gutter and/or soffit work</strong>, I highly recommend contacting them.',
+      'Juan and the crew from Mile High Gutter & Roofing did a great job of repairing and painting our soffit boards and replacing our gutters. They are also very price competitive. If you are looking for <strong>gutter and/or soffit work</strong>, I highly recommend contacting them.',
   },
   {
     author: 'Vanessa Schuelke',

@@ -23,6 +23,7 @@ import {
 import { assertSanityHomepage } from '../../../lib/assert-sanity-homepage.js'
 import { sanitizeCmsHtml } from '../../../lib/sanitize-cms-html.js'
 import { reviewCountDisplay as canonicalReviewCountDisplay } from '../../../lib/review-count.js'
+import { withNormalizedReviewNames } from '../../../lib/review-business-name.js'
 import ServiceAreaBlock from '../../../components/ServiceAreaBlock.astro'
 const boulderAreaCities = [
   { name: 'Boulder', href: '/gutters-boulder-co/' },
@@ -251,10 +252,10 @@ const contactBanner = {
     'Call Mile High Gutter or fill out the form to discuss your gutter and drainage needs. Our team will help you understand your options and recommend the right solution for your property.',
   paragraph2: '',
 }
-const reviews = {
+const reviews = withNormalizedReviewNames({
   ...(settings?.reviews ?? hp.reviews),
   headline: 'Our Boulder Gutter Company Reviews',
-}
+})
 const reviewsSummary = reviews?.summary
 const reviewValues = reviews?.reviewValues
 const serviceArea = {

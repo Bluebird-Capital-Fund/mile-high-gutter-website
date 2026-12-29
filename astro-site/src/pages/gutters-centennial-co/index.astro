@@ -14,6 +14,7 @@ import { heroBackgroundFor } from '../../lib/hero-backgrounds.js'
 import { getLocationPageOverride } from '../../lib/location-page-overrides/index.js'
 import { sanitizeCmsHtml } from '../../lib/sanitize-cms-html.js'
 import { asStr, applyTemplate, mediaUrl } from '../../lib/sanity-strings.js'
+import { withNormalizedReviewNames } from '../../lib/review-business-name.js'
 import ServiceAreaBlock from '../../components/ServiceAreaBlock.astro'
 import HeaderMobileActions from '../../components/HeaderMobileActions.astro'
 import Breadcrumbs from '../../components/Breadcrumbs.astro'
@@ -73,10 +74,10 @@ const heroBgStyle = heroBgSrc
   ? `background-image: linear-gradient(135deg, rgba(56, 69, 85, 0.88) 0%, rgba(56, 69, 85, 0.84) 50%, rgba(56, 69, 85, 0.88) 100%), url("${mediaUrl(heroBgSrc)}"); background-size: cover; background-position: center; background-repeat: no-repeat;`
   : undefined
 const sharedReviews = settings?.reviews ?? homePage?.reviews ?? {}
-const reviewsToRender = {
+const reviewsToRender = withNormalizedReviewNames({
   ...sharedReviews,
   ...(pageOverride?.reviewsHeadline ? { headline: pageOverride.reviewsHeadline } : {}),
-}
+})
 const cityContentSections = Array.isArray(pageOverride?.contentSections) ? pageOverride.contentSections : []
 const locationMapEmbedUrl = asStr(pageOverride?.mapEmbedUrl)
 const locationMapTitle = asStr(pageOverride?.mapTitle) || `${companyName} Centennial map`

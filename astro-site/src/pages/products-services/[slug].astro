@@ -14,6 +14,7 @@ import { heroBackgroundFor } from '../../lib/hero-backgrounds.js'
 import { getCityServiceOverride, cityServiceOverrideSlugs } from '../../lib/city-service-overrides/index.js'
 import { sanitizeCmsHtml } from '../../lib/sanitize-cms-html.js'
 import { asStr, applyTemplate, mediaUrl } from '../../lib/sanity-strings.js'
+import { withNormalizedReviewNames } from '../../lib/review-business-name.js'
 import ServiceAreaBlock from '../../components/ServiceAreaBlock.astro'
 import HeaderMobileActions from '../../components/HeaderMobileActions.astro'
 import Breadcrumbs from '../../components/Breadcrumbs.astro'
@@ -110,10 +111,10 @@ const servicesBgStyle = servicesBgSrc
   ? `background-color: #143980; background-image: linear-gradient(135deg, rgba(20, 57, 128, 0.94) 0%, rgba(26, 74, 158, 0.94) 100%), url("${mediaUrl(servicesBgSrc)}"); background-size: cover; background-position: center; background-repeat: no-repeat;`
   : undefined
 const sharedReviews = settings?.reviews ?? homePage?.reviews ?? {}
-const reviewsToRender = {
+const reviewsToRender = withNormalizedReviewNames({
   ...sharedReviews,
   ...(pageOverride?.reviewsHeadline ? { headline: pageOverride.reviewsHeadline } : {}),
-}
+})
 const cityContentSections = Array.isArray(pageOverride?.contentSections)
   ? pageOverride.contentSections
   : Array.isArray(cityPage?.contentSections)
