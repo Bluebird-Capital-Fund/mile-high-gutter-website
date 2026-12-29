@@ -64,9 +64,22 @@ const pageDescription =
 
 const reviewsData = settings?.reviews ?? reviewsPage?.reviews ?? homePage?.reviews ?? {}
 const reviewSummary = reviewsData?.summary ?? {}
+const reviewsPageAvatarByAuthor = {
+  'kathleen m.': 'Media (MHG)/Reviews (MHG)/Kathleen M.png',
+  'joelle w.': 'Media (MHG)/Reviews (MHG)/Joelle W.png',
+  'robert s.': 'Media (MHG)/Reviews (MHG)/Robert Sells (MHG).png',
+  'zach s.': 'Media (MHG)/Reviews (MHG)/Zach S.png',
+}
+
+function withUniqueReviewAvatar(testimonial) {
+  const key = asStr(testimonial?.author).trim().toLowerCase()
+  const avatarSrc = reviewsPageAvatarByAuthor[key]
+  return avatarSrc ? { ...testimonial, avatarSrc } : testimonial
+}
+
 const existingTestimonials = normalizeReviewTestimonials(
   Array.isArray(reviewsData?.testimonials) ? reviewsData.testimonials : [],
-)
+).map(withUniqueReviewAvatar)
 const seenAuthors = new Set(
   existingTestimonials.map((t) => asStr(t?.author).trim().toLowerCase()).filter(Boolean),
 )
